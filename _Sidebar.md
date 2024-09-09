@@ -1,4 +1,4 @@
-# [🇺🇸](home) [🇫🇷](https://github.com/5cover/Psdc/wiki/home-fr)
+# [🇺🇸](home) [🇫🇷](home-fr)
 
 ### [Home](home)
 

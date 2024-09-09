@@ -1,4 +1,4 @@
-# [🇺🇸](../../home) [🇫🇷](home-fr)
+# [🇺🇸](home) [🇫🇷](home-fr)
 
 ### [Accueil](home-fr)
 
