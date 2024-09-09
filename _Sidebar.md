@@ -1,9 +1,9 @@
-# [🇺🇸](home.md) [🇫🇷](https://github.com/5cover/Psdc/wiki/home-fr)
+# [🇺🇸](home) [🇫🇷](https://github.com/5cover/Psdc/wiki/home-fr)
 
-### [Home](home.md)
+### [Home](home)
 
-### [Getting started](getting-started.md)
+### [Getting started](getting-started)
 
-### [Pseudocode language reference](pseudocode-language-reference.md)
+### [Pseudocode language reference](pseudocode-language-reference)
 
-### [Compiler CLI documentation](compiler-cli.md)
+### [Compiler CLI documentation](compiler-cli)

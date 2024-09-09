@@ -1,9 +1,9 @@
-# [🇺🇸](../../home.md) [🇫🇷](home-fr.md)
+# [🇺🇸](../../home) [🇫🇷](home-fr)
 
-### [Accueil](home-fr.md)
+### [Accueil](home-fr)
 
-### [Guide du débutant](getting-started-fr.md)
+### [Guide du débutant](getting-started-fr)
 
-### [Référence du langage Pseudocode](pseudocode-language-reference-fr.md)
+### [Référence du langage Pseudocode](pseudocode-language-reference-fr)
 
-### [Documentation compilateur](compiler-cli-fr.md)
+### [Documentation compilateur](compiler-cli-fr)

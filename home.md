@@ -2,6 +2,6 @@
 
 Quicklinks:
 
-- [Getting started](getting-started.md)
-- [Compiler CLI documentation](compiler-cli.md)
-- [Pseudocode language reference](pseudocode-language-reference.md)
+- [Getting started](getting-started)
+- [Compiler CLI documentation](compiler-cli)
+- [Pseudocode language reference](pseudocode-language-reference)
