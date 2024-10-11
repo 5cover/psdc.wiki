@@ -4,17 +4,24 @@ This is the earliest supported version.
 
 **Effective duration** : university year 2023-2024
 
-## Table of contents
-
-- [Table of contents](#table-of-contents)
-  - [Flowchart version](#flowchart-version)
 - [Whitespace](#whitespace)
 - [Identifiers](#identifiers)
 - [Program](#program)
 - [Comments](#comments)
+  - [Single-line](#single-line)
+  - [Multi-line](#multi-line)
 - [Compiler directives](#compiler-directives)
+  - [assert](#assert)
+  - [eval expr](#eval-expr)
+  - [eval type](#eval-type)
 - [Types](#types)
   - [Primitives](#primitives)
+    - [entier](#entier)
+    - [réel](#réel)
+    - [booléen](#booléen)
+    - [caractère](#caractère)
+    - [chaîne](#chaîne)
+    - [chaîne(N)](#chaînen)
   - [Arrays](#arrays)
   - [Structures](#structures)
 - [Declarations](#declarations)
@@ -69,8 +76,6 @@ This is the earliest supported version.
       - [Effective parameters](#effective-parameters)
   - [Conversions](#conversions)
 
-### Flowchart version
-
 ```mermaid
 flowchart LR
 
@@ -81,11 +86,22 @@ Identifiers[<a href="#identifiers">Identifiers</a>]
 Program[<a href="#program">Program</a>]
 
 Comments[<a href="#comments">Comments</a>]
+         --> SingleLine[<a href="#single-line">Single-line</a>]
+         --> MultiLine[<a href="#multi-line">Multi-line</a>]
 
 CompilerDirectives([<a href="#compiler-directives">Compiler directives</a>])
+                   --> assert[<a href="#assert">assert</a>]
+                   --> evalExpr[<a href="#eval-expr">eval expr</a>]
+                   --> evalType[<a href="#eval-type">eval type</a>]
 
 Types[<a href="#types">Types</a>]
       --> Primitives[<a href="#primitives">Primitives</a>]
+                     --> entier[<a href="#entier">entier</a>]
+          Primitives --> réel[<a href="#réel">réel</a>]
+          Primitives --> booléen[<a href="#booléen">booléen</a>]
+          Primitives --> caractère[<a href="#caractère">caractère</a>]
+          Primitives --> chaîne[<a href="#chaîne">chaîne</a>]
+          Primitives --> chaîneN[<a href="#chaînen">chaîne&lpar;<var>N</var>&rpar;</a>]
 Types --> Arrays[<a href="#arrays">Arrays</a>]
 Types --> Structures[<a href="#structures">Structures</a>]
 
@@ -112,29 +128,29 @@ Statements --> Builtins[<a href="#builtins">Builtins</a>] --> IO[<a href="#io">I
                             Files --> fermer[<a href="#fermer">fermer</a>]
 Statements --> Assignments[<a href="#assignments">Assignments</a>]
 Statements --> ExpressionStatements[<a href="#expression-statements">Expression statements</a>]
-Statements --> LocalVariables[<a href="local-variables">Local variables</a>]
+Statements --> LocalVariables[<a href="#local-variables">Local variables</a>]
                               --> Initializers[<a href="#initializers">Initializers</a>]
                                                --> Designators[<a href="#designators">Designators</a>]
-Statements --> ControlFlow[<a href="control-flow">Control Flow</a>]
+Statements --> ControlFlow[<a href="#control-flow">Control Flow</a>]
                            --> Loops[<a href="#loops">Loops</a>]
-                                     --> WhileLoop[<a href="while-loop">While loop</a>]
-                               Loops --> DoWhileLoop[<a href="do-while-loop">Do..while loop</a>]
-                               Loops --> RepeatLoop[<a href="repeat-loop">Repeat loop</a>]
-                               Loops --> ForLoop[<a href="for-loop">For loop</a>]
+                                     --> WhileLoop[<a href="#while-loop">While loop</a>]
+                               Loops --> DoWhileLoop[<a href="#do-while-loop">Do..while loop</a>]
+                               Loops --> RepeatLoop[<a href="#repeat-loop">Repeat loop</a>]
+                               Loops --> ForLoop[<a href="#for-loop">For loop</a>]
                ControlFlow --> Alternatives[<a href="#alternatives">Alternatives</a>]
                                             --> Si[<a href="#si">Si</a>]
                                Alternatives --> Selon[<a href="#selon">Selon</a>]
 
 Expressions[<a href="#expressions">Expressions</a>]
             --> Values[<a href="#values">Values</a>]
-                       --> Strings[<a href="#strings">Strings</a>] --> EscapeSequences[<a href="escape-sequences">Escape Sequences</a>]
-                Values --> Characters[<a href="characters">Characters</a>] --> EscapeSequences
-                Values --> Integers[<a href="integers">Integers</a>]
-                Values --> Reals[<a href="reals">Reals</a>]
-                Values --> Booleans[<a href="booleans">Booleans</a>]
+                       --> Strings[<a href="#strings">Strings</a>] --> EscapeSequences[<a href="#escape-sequences">Escape Sequences</a>]
+                Values --> Characters[<a href="#characters">Characters</a>] --> EscapeSequences
+                Values --> Integers[<a href="#integers">Integers</a>]
+                Values --> Reals[<a href="#reals">Reals</a>]
+                Values --> Booleans[<a href="#booleans">Booleans</a>]
 Expressions --> Operations[<a href="#operations">Operations</a>]
-                           --> Calls[<a href="calls">Calls</a>] --> EffectiveParameters[<a href="#effective-parameters">Effective parameters</a>]
-Expressions --> Conversions([<a href="conversions">Conversions</a>])
+                           --> Calls[<a href="#calls">Calls</a>] --> EffectiveParameters[<a href="#effective-parameters">Effective parameters</a>]
+Expressions --> Conversions([<a href="#conversions">Conversions</a>])
 ```
 
 `Expressions --> Operations`: operator precedence table (also presents component access && call)
@@ -167,21 +183,97 @@ x   :
 
 ## Program
 
-The **program** is the most fundamental construct, as it is present in any program. Its syntax is as follows:
+The **program** is the most fundamental construct, as it is present in any Pseudocode 23 file. Its syntax is as follows:
 
 ```psc
 programme <name> c'est
 ```
 
+Where `<name>` is an identifier indicating the name of the program.
+
 The **program** starts after the `c'est` and continues until the end of the file.
 
 ## Comments
 
+**Comments** are used to document code and make it more readable. There are two types of comments in Pseudocode 23: single-line and multi-line.
+
+### Single-line
+
+**Single-line comments** start with `//` and continue until the end of the line.
+
+```psc
+// This is a single-line comment
+```
+
+### Multi-line
+
+**Multi-line comments** start with `/*` and end with `*/`. They can span multiple lines.
+
+```psc
+/* This is a multi-line
+
+comment
+*/
+```
+
 ## Compiler directives
+
+**Compiler directives** are special instructions executed as compilation time.
+
+### assert
+
+Syntax: `#assert <expr> <message>`
+
+Static assertion. If `<expr>` is `faux`, the program is halted and `<message>` is displayed. `<expr>` must be implicitly convertible to the `booléen`. `<message>` is optional and must be implicitly convertible to `chaîne`.
+
+Example:
+
+```psc
+#assert faux
+#assert 1 == 1 "This should never fail"
+```
+
+### eval expr
+
+Syntax: `#eval expr <expr>`
+
+Evaluates a compile-time expression and its type and adds the result to the message list.
+
+Example:
+
+```psc
+#eval expr 1 + 1 // Prints "entier: 2"
+```
+
+### eval type
+
+Syntax: `#eval type <type>`
+
+Evaluate a type and adds the result to the message list.
+
+Example:
+
+```psc
+#eval type entier // Prints "entier"
+```
 
 ## Types
 
+**Types** are used to define the kind of data that a variable can hold. Pseudocode 23 has the following types:
+
 ### Primitives
+
+#### entier
+
+#### réel
+
+#### booléen
+
+#### caractère
+
+#### chaîne
+
+#### chaîne(N)
 
 ### Arrays
 
