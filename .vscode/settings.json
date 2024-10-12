@@ -1,3 +1,21 @@
 {
-    "markdown.extension.toc.slugifyMode": "github"
+    "markdown.extension.toc.slugifyMode": "github",
+    "markdown.extension.toc.omittedFromToc": {
+      "pseudocode-23.md": [
+        "## Table of contents",
+        "### Example",
+        "#### Example",
+        "##### Example",
+        "###### Example",
+        "### Examples",
+        "#### Examples",
+        "##### Examples",
+        "###### Examples",
+      ]
+    },
+    "markdownlint.config": {
+      "MD033": {
+        "allowed_elements": ["var", "q"]
+      }
+    }
 }

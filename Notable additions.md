@@ -20,6 +20,6 @@ Initialiers for primitive types (any type except structure or arrays) are suppor
 
 This is for convenience only &mdash; separating initialization from declaration is recommended to preserve your grade.
 
-## NOP statements
+## No-op statements
 
 Just a semi-colon `;`. Does nothing. Not officially allowed.
