@@ -1,15 +1,7 @@
-# [🇺🇸](home) [🇫🇷](home-fr)
-
-### [Home](home)
-
-### [Formal grammar](formal-grammar)
-
-### [The Zen of Pseudocode](the-zen-of-pseudocode)
-
-### [Getting started](getting-started)
-
-### [Pseudocode language reference](pseudocode-language-reference)
-
-#### [Pseudocode 23](pseudocode-23)
-
-### [Compiler CLI documentation](compiler-cli)
+# [🇺🇸](Home) [🇫🇷](Home-fr)
+### [Home](Home)
+### [Formal grammar](<Formal grammar>)
+### [The Zen of Pseudocode](<The Zen of Pseudocode>)
+### [Pseudocode language reference](<Pseudocode language reference>)
+#### [Pseudocode 23](<Pseudocode 23>)
+### [Compiler CLI](<Compiler CLI>)

@@ -1,0 +1,14 @@
+{
+  "config": {
+    "MD033": {
+      "allowed_elements": [
+        "var",
+        "q",
+        "br"
+      ]
+    }
+  },
+  "ignores": [
+    "**/_Sidebar.md"
+  ]
+}

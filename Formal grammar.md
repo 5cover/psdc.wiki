@@ -1,6 +1,6 @@
 # Pseudocode grammar
 
-The Pseudocode formal grammar, defined in [LaTax](https://github.com/5cover/latax)
+The Pseudocode formal grammar, defined in [LaTax](https://github.com/5cover/latax).
 
 $$
 \begin{align*}
@@ -130,6 +130,7 @@ $$
         \text{-} \\
         \text{+} \\
         \text{NON} \\
+        (⟨Type⟩) \\
     \end{Bmatrix*} ⟨Expr_{Unary}⟩ \\
     ⟨Expr_{Primary}⟩ \\
 \end{Bmatrix*}
