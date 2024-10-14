@@ -2,7 +2,6 @@
 
 Quick links:
 
-- [Getting started](getting-started)
-- [Compiler CLI documentation](compiler-cli)
-- [Pseudocode language reference](pseudocode-language-reference)
-- [Formal grammar](formal-grammar)
+- [Compiler CLI documentation](<Compiler CLI>)
+- [Pseudocode language reference](<Pseudocode Language Reference>)
+  - [Pseudocode 23](<Pseudocode 23>)
