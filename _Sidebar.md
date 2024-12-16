@@ -4,4 +4,5 @@
 ### [The Zen of Pseudocode](<The Zen of Pseudocode>)
 ### [Pseudocode language reference](<Pseudocode language reference>)
 - [Pseudocode 23](<Pseudocode 23>)
+- [Pseudocode 24](<Pseudocode 24>)
 ### [Compiler CLI](<Compiler CLI>)
