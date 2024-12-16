@@ -1,0 +1,10 @@
+# Pseudocode language reference
+
+Le Pseudocode de l'IUT de Lannion (souvent abrégé en *Pseudocode*) est un langage de programmation à usage général qui privilégie la **sémantique** sur l'**exactitude**.
+
+Le langage est publié en plusieurs versions, listées dans le tableau suivant (en commençant par la plus récente)
+
+| Nom                               | Durée effective | Nom de code |
+| --------------------------------- | --------------- | ----------- |
+| [Pseudocode 24](pseudocode-24.md) | 2023-           | CLM-T       |
+| [Pseudocode 23](pseudocode-23.md) | 2023-2024       | FVR-0       |

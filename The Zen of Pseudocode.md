@@ -62,8 +62,8 @@ Of course, you can circumvent these limitations by implementing the logic yourse
 ```text
 b : booléen;
 
-// écrireEcran(b); // Forbidden - it is unclear what the desired output is
-// unless the target language provides a default way to print booleans.
+// écrireEcran(b); // Interdit - ce n'est pas clair quel est l'affichage désiré
+// sauf si le langage cible fournit une manière par défaut d'afficher des booléens (ce n'est pas le cas du C).
 
 si (b) alors
     écrireEcran("vrai");

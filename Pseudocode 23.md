@@ -4,8 +4,7 @@ This is the first ever Pseudocode standard revision. Cheers!
 
 **Effective duration** : university year 2023 &ndash; 2024
 
-> Use this information only for good; never for evil. Do not expose to fire. Do not operate heavy equipment after reading, may cause drowsiness. Do not read under the inuence of alcohol (although there have been several unconfirmed reports that alcohol actually improves the readability). The standard is written in English. If you have trouble understanding a particular section, read it again
-and again and again&hellip; Sit up straight. Eat your vegatables. Do not mumble.
+> Use this information only for good; never for evil. Do not expose to fire. Do not operate heavy equipment after reading, may cause drowsiness. Do not read under the inuence of alcohol (although there have been several unconfirmed reports that alcohol actually improves the readability). The standard is written in English. If you have trouble understanding a particular section, read it again and again and again&hellip; Sit up straight. Eat your vegatables. Do not mumble.
 > *Pascal standard (ISO 7185:1990)*
 
 ## Table of contents
@@ -77,8 +76,8 @@ and again and again&hellip; Sit up straight. Eat your vegatables. Do not mumble.
 - [Expressions](#expressions)
   - [Values](#values)
     - [Strings](#strings)
-      - [Escape Sequences](#escape-sequences)
     - [Characters](#characters)
+    - [Escape sequences](#escape-sequences)
     - [Integers](#integers)
     - [Reals](#reals)
     - [Booleans](#booleans)
@@ -91,11 +90,9 @@ and again and again&hellip; Sit up straight. Eat your vegatables. Do not mumble.
   - [Parameter modes](#parameter-modes)
 - [Formal grammar](#formal-grammar)
 
-`Expressions --> Operations`: operator precedence table (also presents component access && call)
-
 ## Spelling rules
 
-The language is **case-sensitive**. Accents and diacritics are signficiant, except in reserved words (keywords and [builtins](#builtins)). This means the builtin [écrireÉcran](#écrireécran) can be spelled as `écrireEcran` or `ecrireEcran`, but not as `écrireécran`.
+Pseudocode is **case-sensitive**. Accents and diacritics are signficiant, except in reserved words (keywords and [builtins](#builtins)). This means the builtin [écrireÉcran](#écrireécran) can be spelled as `écrireEcran` or `ecrireEcran`, but not as `écrireécran`.
 
 ## Whitespace
 
@@ -117,7 +114,7 @@ x   :
 
 ## Identifiers
 
-**Identifiers** are defined by the regular expression: `[\p{L}_][\p{L}_0-9]*`
+**Identifiers** are defined by the following PCRE2 regular expression: `[\p{L}_][\p{L}_0-9]*`
 
 **Explanation**: an identifier consists of 1 or more Unicode letters, underscore or digits. The first character may not be a digit.
 
@@ -168,7 +165,7 @@ clown comment
 #assert ⟨expr⟩ ⟨message⟩
 ```
 
-Static assertion. If ⟨expr⟩ is false, the program is halted and ⟨message⟩ is displayed. ⟨expr⟩ must be implicitly convertible to the `booléen` type. ⟨message⟩ is optional and must be implicitly convertible to `chaîne`.
+Static assertion. If ⟨expr⟩ is false, the program is halted and ⟨message⟩ is displayed. ⟨expr⟩ must be implicitly convertible to the `booléen` type. ⟨message⟩ is optional and must be implicitly convertible to  the`chaîne` type.
 
 #### Example
 
@@ -183,7 +180,7 @@ Static assertion. If ⟨expr⟩ is false, the program is halted and ⟨message�
 #eval expr ⟨expr⟩
 ```
 
-Evaluates a compile-time expression and its type and adds the result to the message list.
+Shows a the value and the type of a compile-time expression.
 
 #### Example
 
@@ -197,7 +194,7 @@ Evaluates a compile-time expression and its type and adds the result to the mess
 #eval type ⟨type⟩
 ```
 
-Evaluate a type and adds the result to the message list.
+Shows information about a type.
 
 #### Example
 
@@ -211,31 +208,31 @@ Evaluate a type and adds the result to the message list.
 
 ### Primitives
 
-**Primitive types** are the most basic types. They are used to represent simple values, such as scalars, truth values, and strings.
+**Primitive types** are the most basic types. They are used to represent simple values, such as scalars, truth values and strings.
 
 #### `entier`
 
-The `entier` type is used to represent integers.
+The `entier` type represents integers.
 
 #### `réel`
 
-The `réel` type is used to represent real numbers.
+The `réel` type represents real numbers.
 
 #### `booléen`
 
-The `booléen` type is used to represent boolean values. True is represented by `vrai` and false is represented by `faux`.
+The `booléen` type represents boolean values. Truth values are expressed with the `vrai` (true) and `faux` (false) keywords.
 
 #### `caractère`
 
-The `caractère` type is used to represent characters. The encoding is defined by the target language.
+The `caractère` type represents characters. The encoding is defined by the target language.
 
 #### `chaîne`
 
-The `chaîne` type is used to represent strings of runtime-known length.
+The `chaîne` type represents strings of runtime-known length.
 
 #### `chaîne(N)`
 
-The `chaîne(N)` type is used to represent strings of compile-time-known length. <var>N</var> defines the maximum length of the string. The encoding is defined by the target language.
+The `chaîne(N)` type represents strings of compile-time-known length. <var>N</var> defines the maximum length of the string. The encoding is defined by the target language.
 
 ### Arrays
 
@@ -348,7 +345,7 @@ fin
 
 **Procedures** group together and reuse statements that perform a specific task.
 
-They can have zero or more formal parameters.
+They can have zero or more [formal parameters](#formal-parameters).
 
 #### Example
 
@@ -390,7 +387,7 @@ fonction add(entF a : entier, entF b : entier) délivre entier;
 
 Unlike C though, parameter names may not be omitted.
 
-A given function/procedure can be prototyped multiple times, given that the signature is the identical.
+A given function/procedure can be prototyped multiple times, given that all signatures be identical.
 
 ### Type aliases
 
@@ -430,7 +427,7 @@ The **no-op** statement does nothing. It consists of a single semicolon `;`.
 
 ### Builtins
 
-Builtins are subroutines provided by the compiler.
+**Builtins** are subroutines provided by the compiler.
 
 #### IO
 
@@ -462,7 +459,7 @@ The `lireClavier` builtin reads a value from the standard input and assigns it t
 assigner(⟨nomLog⟩, ⟨nomExt⟩);
 ```
 
-The `assigner` builtin procedure assigns the given *log*ical file name to the given physical (*ext*erior) file name.
+The `assigner` builtin procedure assigns a physical (*ext*erior) file name to the provided *log*ical file name.
 
 ##### `ouvrirAjout`
 
@@ -470,7 +467,7 @@ The `assigner` builtin procedure assigns the given *log*ical file name to the gi
 ouvrirAjout(⟨nomLog⟩);
 ```
 
-The `ouvrirAjout` builtin procedure opens the given file in append mode.
+The `ouvrirAjout` builtin procedure opens the provided file in append mode.
 
 ##### `ouvrirÉcriture`
 
@@ -478,7 +475,7 @@ The `ouvrirAjout` builtin procedure opens the given file in append mode.
 ouvrirÉcriture(⟨nomLog⟩);
 ```
 
-The `ouvrirÉcriture` builtin procedure opens the given file in write mode.
+The `ouvrirÉcriture` builtin procedure opens the provided file in write mode.
 
 ##### `ouvrirLecture`
 
@@ -486,7 +483,7 @@ The `ouvrirÉcriture` builtin procedure opens the given file in write mode.
 ouvrirLecture(⟨nomLog⟩);
 ```
 
-The `ouvrirLecture` builtin procedure opens the given file in read mode.
+The `ouvrirLecture` builtin procedure opens the provided file in read mode.
 
 ##### `lire`
 
@@ -494,7 +491,7 @@ The `ouvrirLecture` builtin procedure opens the given file in read mode.
 lire(⟨nomLog⟩, ⟨variable⟩);
 ```
 
-The `lire` builtin procedure reads a binary value from the given file and assigns it to the given variable.
+The `lire` builtin procedure reads a binary value from the file and assigns it to the provided variable.
 
 ##### `écrire`
 
@@ -502,7 +499,7 @@ The `lire` builtin procedure reads a binary value from the given file and assign
 écrire(⟨nomLog⟩, ⟨expression⟩);
 ```
 
-The `écrire` builtin procedure writes the given expression to the given file name in binary.
+The `écrire` builtin procedure writes in binary the value of the provided expression to the file.
 
 ##### `FdF`
 
@@ -510,7 +507,7 @@ The `écrire` builtin procedure writes the given expression to the given file na
 FdF(⟨nomLog⟩);
 ```
 
-The `FdF` builtin function tests the end-of-file indicator of the given file and returns `vrai` if it is set, `faux` otherwise.
+The `FdF` builtin function tests the end-of-file indicator on the provided file and returns `vrai` if it is set, `faux` otherwise.
 
 ##### `fermer`
 
@@ -518,7 +515,7 @@ The `FdF` builtin function tests the end-of-file indicator of the given file and
 fermer(⟨nomLog⟩);
 ```
 
-The `fermer` builtin procedure closes the given file.
+The `fermer` builtin procedure closes the provided file.
 
 ### Assignments
 
@@ -526,7 +523,7 @@ The `fermer` builtin procedure closes the given file.
 ⟨variable⟩ := ⟨expression⟩;
 ```
 
-**Assignments** assign the value of an expression to a variable, which can be a local variable, an array element, or a field of a structure.
+**Assignments** change the value of a variable, which can be a local variable, an array element, or a structure component.
 
 ### Expression statements
 
@@ -552,11 +549,11 @@ When multiple variables are declared, they are all initialized to the same value
 
 ### Control Flow
 
-**Control flow** statements are used to control the flow of execution in a program. They allow you to make decisions, repeat statements, and jump to different parts of the code.
+**Control flow** statements are used to control the flow of execution in a program. They allow making decisions, repeating statements, and jumping to different parts of the code.
 
 ### Loops
 
-Loops allow you to repeat a block of code multiple times.
+**Loops** allow you to repeat a block of code multiple times.
 
 #### While loop
 
@@ -603,26 +600,18 @@ The `répéter` loop executes the statements inside the loop at least once, and 
 #### For loop
 
 ```psc
-pour ⟨variable⟩ de ⟨expressionMin⟩ à ⟨expressionMax⟩ faire
+pour ⟨variable⟩ de ⟨expr-min⟩ à ⟨expr-max⟩ faire [pas ⟨expr-step⟩]
     // statements…
 finfaire
 ```
 
-The `pour` loop executes the statements inside the loop for each value of ⟨variable⟩ between ⟨expressionMin⟩ and ⟨expressionMax⟩.
+The `pour` loop executes the statements inside the loop for each value of ⟨variable⟩ between ⟨expr-min⟩ and ⟨expr-max⟩.
 
-⟨variable⟩, ⟨expressionMin⟩, and ⟨expressionMax⟩ must be integer expressions or implicitly convertible to integer.
+⟨variable⟩, ⟨expr-min⟩, and ⟨expr-max⟩ must be integer expressions or implicitly convertible to integer.
 
 ⟨variable⟩ must be declared before the loop.
 
-The `pour` loops accepts an optional integer step parameter:
-
-```psc
-pour ⟨variable⟩ de ⟨expressionMin⟩ à ⟨expressionMax⟩ pas ⟨expressionStep⟩ faire
-    // statements…
-finfaire
-```
-
-When the step is omitted, the default step is 1.
+⟨expr-step⟩ is an optional integer expression. It defines the increment of the loop variant. When omitted, the effective value is 1.
 
 ### Alternatives
 
@@ -667,7 +656,7 @@ The `selon` statement executes the `quand` block whose ⟨value⟩ equals the va
 
 The type of ⟨expression⟩ must support the `==` operator.
 
-Cases ⟨value⟩ must be known at compile-time and of the same type as ⟨expression⟩.
+Each case's ⟨value⟩ must be known at compile-time and of the same type as ⟨expression⟩.
 
 Case fall-through is not supported, all cases implicitly break out of the `selon`.
 
@@ -683,14 +672,22 @@ An expression is a combination of values, variables, operators, and functions th
 
 String literals are enclosed in double quotes (`"`). They can only span a single line.
 
-##### Escape Sequences
+They support [escape sequences](#escape-sequences).
 
-| Escape Sequence | Meaning                                                                                       |
+#### Characters
+
+Character literals consist of a single character enclosed in single quotes (`'`).
+
+They too support [escape sequences](#escape-sequences).
+
+#### Escape sequences
+
+| Escape sequence | Meaning                                                                                       |
 | --------------- | --------------------------------------------------------------------------------------------- |
 | `\a`            | Alert (Beep, Bell)                                                                            |
 | `\b`            | Backspace                                                                                     |
 | `\e`            | Escape character                                                                              |
-| `\f`            | Formfeed Page Break                                                                           |
+| `\f`            | Formfeed (Page Break)                                                                         |
 | `\n`            | Newline (Line Feed)                                                                           |
 | `\r`            | Carriage Return                                                                               |
 | `\t`            | Horizontal Tab                                                                                |
@@ -704,12 +701,6 @@ String literals are enclosed in double quotes (`"`). They can only span a single
 | `\Uhhhhhhhh`    | Unicode code point where <var>h</var> is a hexadecimal digit                                  |
 
 TL;DR: same as C, but no `\?` (since this language has no trigraphs).
-
-#### Characters
-
-Character literals consist of a single character enclosed in single quotes (`'`).
-
-They too support [escape sequences](#escape-sequences).
 
 #### Integers
 
@@ -725,19 +716,19 @@ Booleans are either `vrai` (true) or `faux` (false).
 
 ### Operations
 
-The following table lists the precedence and associativity of Pseudocode operators. Operators are listed top to bottom, in descending precedence.
+The following table lists the precedence and associativity of each operator. Operators are listed top to bottom, in descending precedence.
 
 | Precedence | Operator                     | Description                                                                                                | Associativity |
 | :--------: | ---------------------------- | ---------------------------------------------------------------------------------------------------------- | ------------- |
 |     1      | `()`<br>`[]`<br>`.`          | Function/procedure call<br>Array subscript<br>Structure component access                                   | Left-to-right |
-|     2      | `+` `-`<br>`NON`<br>`(type)` | Unary plus and minus<br>Logical/bitwise not<br>Cast                                                        | Right-to-left |
+|     2      | `+` `-`<br>`NON`<br>`(type)` | Unary plus and minus<br>Logical or bitwise negation<br>Cast                                                | Right-to-left |
 |     3      | `*` `/` `%`                  | Multiplication, division, and remainder                                                                    | Left-to-right |
 |     4      | `+` `-`                      | Addition and subtraction                                                                                   | Left-to-right |
 |     5      | `<` `<=`<br>`>` `>=`         | For relational operators &lt; and &le; respectively<br>For relational operators &gt; and &ge; respectively | Left-to-right |
 |     6      | `==` `!=`                    | For relational &equals; and &ne; respectively                                                              | Left-to-right |
-|     7      | `XOR`                        | Exclusive or                                                                                               | Left-to-right |
-|     8      | `ET`                         | Logical and                                                                                                | Left-to-right |
-|     9      | `OU`                         | Logical or                                                                                                 | Left-to-right |
+|     7      | `XOR`                        | Logical or bitwise exclusive disjunction (exclusive OR)                                                    | Left-to-right |
+|     8      | `ET`                         | Logical or bitwise conjunction (AND)                                                                       | Left-to-right |
+|     9      | `OU`                         | Logical or bitwise disjunction (OR)                                                                        | Left-to-right |
 
 When parsing an expression, an operator which is listed on some row will be bound tighter (as if by parentheses) to its arguments than any operator that is listed on a row further below it. For example, the expression `a + b * c` is parsed as `a + (b * c)`, and not as `(a + b) * c`.
 
@@ -788,7 +779,7 @@ When a conversion's result isn't specified, identity is assumed.
 
 ### Formal parameters
 
-**Formal parameters** define data a function/procedure expects the caller to pass.
+**Formal parameters** define data a function/procedure expects from the caller.
 
 Syntax:
 
