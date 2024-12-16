@@ -159,7 +159,7 @@ clown comment
 
 ## Compiler directives
 
-**Compiler directives** are special instructions executed as compilation time.
+**Compiler directives** are special instructions executed at compilation time.
 
 ### assert
 
@@ -167,7 +167,7 @@ clown comment
 #assert ⟨expr⟩ ⟨message⟩
 ```
 
-Static assertion. If ⟨expr⟩ is `faux`, the program is halted and ⟨message⟩ is displayed. ⟨expr⟩ must be implicitly convertible to the `booléen`. ⟨message⟩ is optional and must be implicitly convertible to `chaîne`.
+Static assertion. If ⟨expr⟩ is false, the program is halted and ⟨message⟩ is displayed. ⟨expr⟩ must be implicitly convertible to the `booléen` type. ⟨message⟩ is optional and must be implicitly convertible to `chaîne`.
 
 #### Example
 
@@ -255,7 +255,7 @@ The multidimensional array syntax is just short-hand for arrays of arrays.
 tableau[1, 2] de entier
 ```
 
-Is identical to:
+Is short-hand for:
 
 ```psc
 tableau[1] de tableau[2] de entier
@@ -270,7 +270,7 @@ structure début
 fin
 ```
 
-**Structures** are user-defined data types that group together different types of variables under a single name. This is particularly useful to handle related data together. Structures are product types.
+**Structures** are user-defined data types that group together different types of variables under a single name. This is particularly useful to handle related data together. Structures implement product types.
 
 The contents of a structure consists of a list of variable declarations.
 
@@ -302,7 +302,7 @@ fin
 
 The **main program** is the entry point of the program.
 
-There can be only one main program.
+There must be exactly one main program.
 
 ### Constants
 
@@ -380,7 +380,7 @@ fin
 
 ### Prototypes
 
-**Prototypes** pre-declare functions and procedures that are defined elsewhere. Their syntax closely matches C's, with the function/procedure signature followed by a semicolon. Example:
+**Prototypes** pre-declare functions and procedures that are defined elsewhere. The syntax is reminiscent of C's, with the signature followed by a semicolon. Example:
 
 ```psc
 procédure sayHello(entF name : chaîne);
