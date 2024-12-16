@@ -4,7 +4,7 @@ This is the first ever Pseudocode standard revision. Cheers!
 
 **Effective duration** : university year 2023 &ndash; 2024
 
-> Use this information only for good; never for evil. Do not expose to fire. Do not operate heavy equipment after reading, may cause drowsiness. Do not read under the inuence of alcohol (although there have been several unconfirmed reports that alcohol actually improves the readability). The standard is written in English. If you have trouble understanding a particular section, read it again and again and again&hellip; Sit up straight. Eat your vegatables. Do not mumble.
+> Use this information only for good; never for evil. Do not expose to fire. Do not operate heavy equipment after reading, may cause drowsiness. Do not read under the inuence of alcohol (although there have been several unconfirmed reports that alcohol actually improves the readability). (...) If you have trouble understanding a particular section, read it again and again and again&hellip; Sit up straight. Eat your vegatables. Do not mumble.
 > *Pascal standard (ISO 7185:1990)*
 
 ## Table of contents

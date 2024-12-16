@@ -4,7 +4,7 @@ Il s'agit de la toute première révision de la norme Pseudocode. Santé !
 
 **Durée d'effet** : année universitaire 2023 – 2024
 
-> N'utilisez ces informations que pour le bien, jamais pour le mal. Ne les exposez pas au feu. N'utilisez pas d'équipement lourd après les avoir lues, cela peut provoquer une somnolence. Ne lisez pas sous l'influence de l'alcool (bien que plusieurs rapports non confirmés indiquent que l'alcool améliore réellement la lisibilité). La norme est rédigée en anglais. Si vous avez du mal à comprendre une section particulière, relisez-la encore et encore et encore&hellip; Tenez-vous droit. Mangez vos légumes. Ne marmonnez pas.
+> N'utilisez ces informations que pour le bien, jamais pour le mal. Ne les exposez pas au feu. N'utilisez pas d'équipement lourd après les avoir lues, cela peut provoquer une somnolence. Ne lisez pas sous l'influence de l'alcool (bien que plusieurs rapports non confirmés indiquent que l'alcool améliore réellement la lisibilité). (...) Si vous avez du mal à comprendre une section particulière, relisez-la encore et encore et encore&hellip; Tenez-vous droit. Mangez vos légumes. Ne marmonnez pas.
 > *Norme Pascal (ISO 7185:1990, traduit de l'anglais)*
 
 ## Table des matières
