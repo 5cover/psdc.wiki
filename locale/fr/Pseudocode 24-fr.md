@@ -2,8 +2,6 @@
 
 **Effective duration** : university year 2024 &ndash; 2025
 
-**Official specification**: [Pseudocode 24](specs/24-10-10--Pseudo_code_R101.pdf) (PDF)
-
 ## Table of contents
 
 - [Table of contents](#table-of-contents)
