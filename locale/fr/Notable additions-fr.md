@@ -27,3 +27,7 @@ Juste un point-virgule `;`. Ne fait rien.
 ## Bloc anonyme
 
 Un bloc anonyme définit une nouvelle portée.
+
+## Single-statment blocks
+
+Toute paire `début` &hellip; `fin` peut être replacée par une seule instruction.

@@ -376,7 +376,7 @@ fin
 ```
 
 ```psc
-procédure add(entier : a, b, sortie entier : r) début
+procédure add(entier : a, entier : b, sortie entier : r) début
     r := a + b;
 fin
 ```
@@ -404,7 +404,6 @@ fin
 
 ```psc
 fonction add(entier : a, entier : b) délivre entier début
-// + court : entier a, b
     retourne a + b;
 fin
 ```
