@@ -87,31 +87,31 @@ Finis les constructions ésotériques et les choix syntaxiques obscurs (enfin pr
 
 ## Changelog
 
-- Supression du mot-clé `c'est` du programme principale, procédures, fonctions
-- Le type d'une variable vient désormais avant le nom: `⟨type⟩ : ⟨nom⟩`
+- Supression du mot-clé `c'est` du [programme principal](#programme-principal), [procédures](#procédures), [fonctions](#fonctions)
+- Le type d'une [variable](#variables-locales) vient désormais avant le nom: `⟨type⟩ : ⟨nom⟩` (idem dans les [structures](#structures))
 - Les variables peuvent donc être initialisées indépendamment: `⟨type⟩ : ⟨nom1⟩ := ⟨init⟩; ⟨nom2⟩ := ⟨init⟩, ...;`
-- Les tableaux commencent désormais à l'indice 0.
-- La syntaxe des types tableaux a changé&nbsp;: `tableau⟨type-element⟩[⟨dimension1⟩][⟨dimension2⟩][...][⟨dimensionN⟩]`
-- La syntaxe des constantes a changé&nbsp;: `constante ⟨type⟩ : ⟨nom⟩ := ⟨init⟩`
-- La syntaxe des alias de type a changé&nbsp;: `type ⟨type⟩ : ⟨nom⟩`
-- La procédure builtin `lireClavier` est désormais une forme spéciale: `⟨lvalue⟩ = lire();`
+- Les [tableaux](#tableaux) commencent désormais à l'indice 0.
+- La syntaxe des [types tableaux](#tableaux) a changé&nbsp;: `tableau⟨type-element⟩[⟨dimension1⟩][⟨dimension2⟩][...][⟨dimensionN⟩]`
+- La syntaxe des [constantes](#constantes) a changé&nbsp;: `constante ⟨type⟩ : ⟨nom⟩ := ⟨init⟩`
+- La syntaxe des [alias de type](#alias-de-type) a changé&nbsp;: `type ⟨type⟩ : ⟨nom⟩`
+- La procédure builtin `lireClavier` est désormais une [forme spéciale](#lire): `⟨lvalue⟩ = lire();`
   - Noter l'utilisation du symbole `=` (`:=` est aussi autorisé)
   - Cette forme est équivalente à une affectation
-- La procédure builtin `écrireÉcran` a été renommée en `écrire`
-- Nouvelle fonction builtin : `ent(réel) -> entier` : obtient la partie entière d'un réel.
+- La procédure builtin `écrireÉcran` a été renommée en [écrire](#écrire)
+- Nouvelle fonction builtin : [ent](#ent) : obtient la partie entière d'un réel.
 - La gestion des fichiers a été supprimée du langage
-- Le mot-clé `finsi` a été renommé en `fin_si`
-- Le mot-clé `sinonsi` a été renommé en `sinon_si`
-- Les mot-clés `tant` et `que` ont été combinées en `tant_que`
+- Le mot-clé `finsi` ([alternatives](#alternatives)) a été renommé en `fin_si`
+- Le mot-clé `sinonsi` ([alternatives](#alternatives)) a été renommé en `sinon_si`
+- Les mot-clés `tant` et `que` ([boucle tant_que](#boucle-tant_que)) ont été combinées en `tant_que`
+- Suppression de la boucle répéter jusqu'à
+- Le corps d'une [boucle tant_que](#boucle-tant_que) est désormais terminé par le mot-clé `fin_tant_que`
+- La condition d'une boucle [faire &hellip; tant_que](#boucle-faire--tant_que) est désormais suivie d'un point-virgule
+- La boucle [pour](#boucle-pour) a été simplifiée
+- Les parenthèses sont désormais obligatoires autoures des conditions de [flux de contrôle](#flux-de-contrôle)
+- Mot clé `finselon` ([selon](#selon)) renommé en `fin_selon`
 
-JE SUIS LÀ il reste ceux la dessous à faire
-
-- Le corps d'une boucle `tant_que` est désormais terminé par le mot-clé `fin_tant_que` et est suivi d'un point-virgule (`;`)
-- La boucle `pour` a été simplifiée
-- Les parenthèses sont désormais obligatoires autoures des conditions de strucutre de contrôle
-- Mot clé `finselon` renommé en `fin_selon`
-- Procédures et fonctions : suppression des modes de paramètre, simplification des paramètres en sortie/entrée sortie
-- Préfixe explicite des paramètres en sortie formels et effectifs
+- [Procédures](#procédures) et [fonctions](#fonctions) : suppression des modes de paramètre, simplification des paramètres en sortie/entrée sortie
+  - Préfixe explicite des paramètres en sortie formels et effectifs
 
 todo: appliquer les changements au standard below
 
@@ -533,14 +533,12 @@ Les **boucles** vous permettent de répéter un bloc de code plusieurs fois.
 #### Boucle tant_que
 
 ```psc
-tant_que ⟨condition⟩ faire
+tant_que (⟨condition⟩) faire
     // instructions…
-fin_tant_que
+fin_tant_que;
 ```
 
 La boucle **tant_que** exécute des instructions tant que ⟨condition⟩ est vraie.
-
-⟨condition⟩ peut être entourée de parenthèses.
 
 ⟨condition⟩ doit être une expression booléenne ou implicitement convertible en booléen.
 
@@ -549,19 +547,17 @@ La boucle **tant_que** exécute des instructions tant que ⟨condition⟩ est vr
 ```psc
 faire
     // instructions…
-tant que ⟨condition⟩
+tant_que (⟨condition⟩);
 ```
 
 La boucle **faire &hellip; tant_que** exécute les instructions à l'intérieur de la boucle au moins une fois, puis répète la boucle tant que ⟨condition⟩ est vraie.
-
-⟨condition⟩ peut être entourée de parenthèses.
 
 ⟨condition⟩ doit être une expression booléenne ou implicitement convertible en booléen.
 
 #### Boucle pour
 
 ```psc
-pour (⟨initialisation⟩; ⟨condition⟩; ⟨incrémentation⟩ ) faire
+pour (⟨initialisation⟩; ⟨condition⟩; ⟨incrémentation⟩) faire
     // instructions…
 fin_pour
 ```
@@ -572,7 +568,7 @@ La boucle **pour** exécute les instructions à l'intérieur de la boucle.
 - ⟨condition⟩ est une expression booléenne. La boucle continue tant qu'elle est vraie;
 - ⟨incrémentation⟩ est une instruction exécutée à la fin de chaque itération.
 
-Une boucle **pour** est une syntaxe raccourcie pour une boucle [tant que](#boucle-tant_que)
+Une boucle **pour** est une syntaxe raccourcie pour une boucle [tant_que](#boucle-tant_que)
 
 ```psc
 début
@@ -591,9 +587,9 @@ Les **alternatives** vous permettent d'exécuter différents blocs de code en fo
 #### Si
 
 ```psc
-si ⟨condition⟩ alors
+si (⟨condition⟩) alors
     // instructions…
-sinon_si ⟨condition⟩ alors
+sinon_si (⟨condition⟩) alors
     // instructions…
 sinon
     // instructions…
@@ -601,8 +597,6 @@ fin_si
 ```
 
 L'instruction `si` exécute les instructions à l'intérieur du bloc `alors` si ⟨condition⟩ est `vrai`.
-
-⟨condition⟩ peut être entouré de parenthèses.
 
 ⟨condition⟩ doit être une expression booléenne ou implicitement convertible en booléen.
 
@@ -620,7 +614,7 @@ selon ⟨expression⟩ c'est
         // instructions…
     quand autre =>
         // instructions…
-finselon
+fin_selon
 ```
 
 L'instruction `selon` exécute le bloc `quand` dont la ⟨valeur⟩ est égale à la valeur de ⟨expression⟩, ou le bloc `quand autre` si aucun des blocs `quand` ne correspond.
