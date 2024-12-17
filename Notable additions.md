@@ -22,4 +22,8 @@ This is for convenience only &mdash; separating initialization from declaration 
 
 ## No-op statements
 
-Just a semi-colon `;`. Does nothing. Not officially allowed.
+Just a semi-colon `;`. Does nothing.
+
+## Anonymous block
+
+An anonymous block défines a new scope.

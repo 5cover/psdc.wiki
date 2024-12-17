@@ -64,6 +64,7 @@ Il s'agit de la toute première révision de la norme Pseudocode. Santé !
   - [Affectations](#affectations)
   - [Instructions d'expression](#instructions-dexpression)
   - [Variables locales](#variables-locales)
+  - [Bloc anonyme](#bloc-anonyme)
   - [Flux de contrôle](#flux-de-contrôle)
   - [Boucles](#boucles)
     - [Boucle tant que](#boucle-tant-que)
@@ -394,7 +395,7 @@ Une fonction/procédure donnée peut être prototypée plusieurs fois, à condit
 type ⟨nom⟩ = ⟨type⟩;
 ```
 
-Les **alias de type** dénomment à un type, pour ajouter un niveau d'abstraction et améliorer la sémantique du code.
+Les **alias de type** dénomment un nouveau type, afin d'ajouter un niveau d'abstraction et d'améliorer la sémantique du code.
 
 Exemple :
 
@@ -545,6 +546,16 @@ Les variables locales peuvent également avoir des [initialiseurs](#initialiseur
 ```
 
 Lorsque plusieurs variables sont déclarées, elles sont toutes initialisées à la même valeur.
+
+### Bloc anonyme
+
+Un bloc anonyme définit une nouvelle portée. Syntaxe&nbsp;:
+
+```psc
+début
+    // instructions…
+fin
+```
 
 ### Flux de contrôle
 

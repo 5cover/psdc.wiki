@@ -64,7 +64,7 @@ b : booléen;
 
 // écrireEcran(b); // Interdit - ce n'est pas clair quel est l'affichage désiré
 // sauf si le langage cible fournit une manière par défaut d'afficher des booléens (ce n'est pas le cas du C).
-
+ar
 si (b) alors
     écrireEcran("vrai");
 sinon

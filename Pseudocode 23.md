@@ -64,6 +64,7 @@ This is the first ever Pseudocode standard revision. Cheers!
   - [Assignments](#assignments)
   - [Expression statements](#expression-statements)
   - [Local variables](#local-variables)
+  - [Anonymous block](#anonymous-block)
   - [Control Flow](#control-flow)
   - [Loops](#loops)
     - [While loop](#while-loop)
@@ -546,6 +547,16 @@ Local variables can also have [initializers](#initializers).
 ```
 
 When multiple variables are declared, they are all initialized to the same value.
+
+### Anonymous block
+
+An anonymous block défines a new scope. Syntax :
+
+```psc
+début
+    // instructions…
+fin
+```
 
 ### Control Flow
 

@@ -11,9 +11,3 @@
 ## Foreword &mdash; Pseudocode and You
 
 ## Main differences with Pseudocode 23
-
-- Variable types now come before the name: `⟨type⟩ : ⟨name⟩`
-- As such, variables can be initialized independently: `⟨type⟩ : ⟨name1⟩ := ⟨init⟩; ⟨name2⟩ := ⟨init⟩, ...;`
-- Array first element is now at index 0
-- Array type syntax has changed: `tableau⟨element-type⟩[⟨dimension1⟩][⟨dimension2⟩][...][⟨dimensionN⟩]`
-- TODO

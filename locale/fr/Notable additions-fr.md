@@ -22,4 +22,8 @@ Ceci est uniquement pour des raisons pratiques &mdash; séparer l'initialisation
 
 ## Déclarations sans opération
 
-Juste un point-virgule `;`. Ne fait rien. Non officiellement autorisé.
+Juste un point-virgule `;`. Ne fait rien.
+
+## Bloc anonyme
+
+Un bloc anonyme définit une nouvelle portée.
