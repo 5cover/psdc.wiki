@@ -237,6 +237,8 @@ tableau[⟨length⟩] de ⟨item-type⟩
 
 **Arrays** are used to represent collections of values of the same type.
 
+Arrays start at index 1.
+
 - ⟨length⟩ is single expression or a comma-separated list of expressions that evaluate at compile-time to an `entier` value. They define the length of each dimension in the array.
 - ⟨item-type⟩ is the type of the items in the array.
 
@@ -409,7 +411,7 @@ type t_personne = structure début
     age : entier;
 fin;
 
-type t_fileDAttente = tableau[50] de t_personne;
+type t_fileAttente = tableau[50] de t_personne;
 ```
 
 ## Statements

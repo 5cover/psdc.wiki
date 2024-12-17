@@ -1,16 +1,15 @@
 # Pseudocode 24 (nom de code CLM-T)
 
-**Effective duration** : university year 2024 &ndash; 2025
+**Durée effective** : university year 2024 &ndash; 2025
 
-## Table of contents
+## Table des matières
 
-- [Table of contents](#table-of-contents)
+- [Table des matières](#table-des-matières)
 - [Avant-propos — Le Pseudocode et Vous](#avant-propos--le-pseudocode-et-vous)
 - [Changelog](#changelog)
 - [Règles d'orthographe](#règles-dorthographe)
 - [Espaces blancs](#espaces-blancs)
 - [Identifiants](#identifiants)
-- [Programme](#programme)
 - [Commentaires](#commentaires)
   - [Sur une seule ligne](#sur-une-seule-ligne)
   - [Sur plusieurs lignes](#sur-plusieurs-lignes)
@@ -30,6 +29,7 @@
     - [`chaîne`](#chaîne)
     - [`chaîne(N)`](#chaînen)
   - [Tableaux](#tableaux)
+    - [Exemples](#exemples)
     - [Tableaux multidimensionnels](#tableaux-multidimensionnels)
   - [Structures](#structures)
 - [Déclarations](#déclarations)
@@ -46,27 +46,17 @@
 - [Instructions](#instructions)
   - [No-op](#no-op)
   - [Builtins](#builtins)
-    - [IO](#io)
-      - [`écrireÉcran`](#écrireécran)
-      - [`lireClavier`](#lireclavier)
-    - [Fichiers](#fichiers)
-      - [`assigner`](#assigner)
-      - [`ouvrirAjout`](#ouvrirajout)
-      - [`ouvrirÉcriture`](#ouvrirécriture)
-      - [`ouvrirLecture`](#ouvrirlecture)
-      - [`lire`](#lire)
-      - [`écrire`](#écrire)
-      - [`FdF`](#fdf)
-      - [`fermer`](#fermer)
+    - [`écrire`](#écrire)
+    - [`lire`](#lire)
+    - [`ent`](#ent)
   - [Affectations](#affectations)
   - [Instructions d'expression](#instructions-dexpression)
   - [Variables locales](#variables-locales)
   - [Bloc anonyme](#bloc-anonyme)
   - [Flux de contrôle](#flux-de-contrôle)
   - [Boucles](#boucles)
-    - [Boucle tant que](#boucle-tant-que)
-    - [Boucle faire tant que](#boucle-faire-tant-que)
-    - [Boucle répéter jusqu'à](#boucle-répéter-jusquà)
+    - [Boucle tant\_que](#boucle-tant_que)
+    - [Boucle faire … tant\_que](#boucle-faire--tant_que)
     - [Boucle pour](#boucle-pour)
   - [Alternatives](#alternatives)
     - [Si](#si)
@@ -113,6 +103,9 @@ Finis les constructions ésotériques et les choix syntaxiques obscurs (enfin pr
 - Le mot-clé `finsi` a été renommé en `fin_si`
 - Le mot-clé `sinonsi` a été renommé en `sinon_si`
 - Les mot-clés `tant` et `que` ont été combinées en `tant_que`
+
+JE SUIS LÀ il reste ceux la dessous à faire
+
 - Le corps d'une boucle `tant_que` est désormais terminé par le mot-clé `fin_tant_que` et est suivi d'un point-virgule (`;`)
 - La boucle `pour` a été simplifiée
 - Les parenthèses sont désormais obligatoires autoures des conditions de strucutre de contrôle
@@ -124,7 +117,7 @@ todo: appliquer les changements au standard below
 
 ## Règles d'orthographe
 
-Le Pseudocode est **sensible à la casse**. Les accents et les diacritiques sont significatifs, sauf dans les mots réservés (mots-clés et [builtins](#builtins)). Cela signifie que la fonction intégrée [écrireÉcran](#écrireécran) peut être orthographiée `écrireEcran` ou `ecrireEcran`, mais pas `écrireécran`.
+Le Pseudocode est **sensible à la casse**. Les accents et les diacritiques sont significatifs, sauf dans les mots réservés (mots-clés et [builtins](#builtins)). Cela signifie que la fonction intégrée [écrire](#écrire) peut être orthographiée `écrire` ou `ecrire`, mais pas `Écrire`.
 
 ## Espaces blancs
 
@@ -149,18 +142,6 @@ x   :
 Les **identifiants** sont définis par l'expression régulière PCRE2 suivante&nbsp;: `[\p{L}_][\p{L}_0-9]*`
 
 **Explication**&nbsp;: un identifiant se compose d'une ou plusieurs lettres Unicode, d'un trait de soulignement ou de chiffres. Le premier caractère ne peut pas être un chiffre.
-
-## Programme
-
-```psc
-programme ⟨nom⟩ c'est
-```
-
-Le **programme** est la construction la plus fondamentale, car il est présent dans tout fichier Pseudocode.
-
-⟨nom⟩ est un identifiant indiquant le nom du programme.
-
-Le programme commence après le `c'est` et continue jusqu'à la fin du fichier.
 
 ## Commentaires
 
@@ -269,33 +250,42 @@ Le type `chaîne(N)` représente des chaînes de longueur connue à la compilati
 ### Tableaux
 
 ```psc
-tableau[⟨longueur⟩] de ⟨type-element⟩
+tableau(⟨type-element⟩)[⟨longueur⟩][...]
 ```
 
 Les **tableaux** sont utilisés pour représenter des collections de valeurs de même type.
 
+Les tableaux commencent à l'indice 0.
+
 - ⟨longueur⟩ est une expression unique ou une liste d'expressions séparées par des virgules qui s'évaluent au moment de la compilation à une valeur `entier`. Elles définissent la longueur de chaque dimension du tableau.
 - ⟨type-element⟩ est le type des éléments du tableau.
+
+#### Exemples
+
+```psc
+tableau(entier)[5] // Tableau unidimensionnel de 5 entiers
+tableau(réel)[5][6] // Matrice (tableau bidimensionnel) 5x6 de réels
+```
 
 #### Tableaux multidimensionnels
 
 La syntaxe des tableaux multidimensionnels n'est qu'un raccourci pour des tableaux de tableaux.
 
 ```psc
-tableau[1, 2] de entier
+tableau(entier)[4][3] 
 ```
 
 Est un raccourci pour&nbsp;:
 
 ```psc
-tableau[1] de tableau[2] de entier
+tableau(tableau(entier)[3])[4]
 ```
 
 ### Structures
 
 ```psc
 structure début
-    ⟨composant⟩ : ⟨type⟩;
+    ⟨type⟩ : ⟨composant⟩;
     // …
 fin
 ```
@@ -325,7 +315,7 @@ Les **déclarations** divisent le programme en parties nommées et réutilisable
 ### Programme principal
 
 ```psc
-début
+programme ⟨nom⟩ début
     // instructions…
 fin
 ```
@@ -337,7 +327,7 @@ Il doit y avoir exactement un programme principal.
 ### Constantes
 
 ```psc
-constante ⟨type⟩ ⟨nom⟩ := ⟨valeur⟩;
+constante ⟨type⟩ : ⟨nom⟩ := ⟨valeur⟩;
 ```
 
 Les **constantes** désignent des valeurs connues au moment de la compilation.
@@ -370,7 +360,7 @@ fin B := {
 ### Procédures
 
 ```psc
-procedure ⟨nom⟩(⟨paramètres-formels⟩) c'est début
+procedure ⟨nom⟩(⟨paramètres-formels⟩) début
     // instructions…
 fin
 ```
@@ -382,7 +372,7 @@ Elles peuvent avoir zéro ou plusieurs [paramètres formels](#paramètres-formel
 #### Exemple
 
 ```psc
-procedure sayHello(entF name : chaîne) c'est début
+procedure sayHello(entF name : chaîne) début
     écrireÉcran("Hello ", name);
 fin
 ```
@@ -390,7 +380,7 @@ fin
 ### Fonctions
 
 ```psc
-function ⟨nom⟩(⟨paramètres-formels⟩) délivre ⟨type⟩ c'est début
+function ⟨nom⟩(⟨paramètres-formels⟩) délivre ⟨type⟩ début
     // instructions…
     retourne ⟨valeur⟩;
 fin
@@ -403,7 +393,7 @@ Comme les procédures, les fonctions peuvent avoir zéro ou plusieurs [paramètr
 #### Exemple
 
 ```psc
-fonction add(entF a : entier, entF b : entier) délivre entier c'est début
+fonction add(entF a : entier, entF b : entier) délivre entier début
     retourne a + b;
 fin
 ```
@@ -424,7 +414,7 @@ Une fonction/procédure donnée peut être prototypée plusieurs fois, à condit
 ### Alias ​​de type
 
 ```psc
-type ⟨nom⟩ = ⟨type⟩;
+type ⟨type⟩ : ⟨nom⟩;
 ```
 
 Les **alias de type** dénomment un nouveau type, afin d'ajouter un niveau d'abstraction et d'améliorer la sémantique du code.
@@ -432,7 +422,7 @@ Les **alias de type** dénomment un nouveau type, afin d'ajouter un niveau d'abs
 Exemple :
 
 ```psc
-type t_pid = entier;
+type entier : t_pid;
 
 // Maintenant t_pid est un alias pour entier
 ```
@@ -440,13 +430,13 @@ type t_pid = entier;
 Les alias de type sont couramment utilisés pour définir des types de tableau/structure complexes car ils évitent de répéter le type. Exemple&nbsp;:
 
 ```psc
-type t_personne = structure début
+type structure début
     nom : chaîne(50);
     prenom : chaîne(50);
     age : entier;
-fin;
+fin : t_personne;
 
-type t_fileDAttente = tableau[50] de t_personne;
+type tableau[50] de t_personne : t_fileAttente;
 ```
 
 ## Instructions
@@ -461,93 +451,36 @@ L'instruction **no-op** ne fait rien. Elle se compose d'un seul point-virgule `;
 
 Les **builtins** sont des sous-routines fournies par le compilateur.
 
-#### IO
-
-Builtins liés à entrée/sortie.
-
-##### `écrireÉcran`
+#### `écrire`
 
 ```psc
-écrireÉcran(⟨arg1⟩, ⟨arg2⟩, …);
+écrire(⟨arg1⟩, ⟨arg2⟩, …);
 ```
 
-Le builtin variadique `écrireÉcran` affiche les arguments donnés sur la sortie standard, suivis d'un saut de ligne. Tous les types ne sont pas pris en charge, selon le langage cible.
+Le builtin variadique `écrire` affiche les arguments donnés sur la sortie standard, suivis d'un saut de ligne. Tous les types ne sont pas pris en charge, selon le langage cible.
 
 Il peut également prendre zéro argument, auquel cas il affiche simplement un saut de ligne.
 
-##### `lireClavier`
+#### `lire`
 
 ```psc
-lireClavier(⟨variable⟩);
+⟨variable⟩ = lire();
 ```
 
-Le builtin `lireClavier` lit une valeur depuis l'entrée standard et l'affecte à la variable donnée. Tous les types ne sont pas pris en charge, selon le langage cible.
+Le builtin `⟨variable⟩ = lire();` lit une valeur depuis l'entrée standard et l'affecte à la variable donnée. Tous les types ne sont pas pris en charge, selon le langage cible.
 
-#### Fichiers
+Extension: `:=` est autorisé à la place de `=`.
 
-##### `assigner`
+#### `ent`
 
 ```psc
-assigner(⟨nomLog⟩, ⟨nomExt⟩);
+ent(3.5) // 3
+ent(-3.5) // -3
 ```
 
-La procédure builtin `assigner` assigne un nom de fichier physique (*ext*érieur) au nom de fichier *log*ique fourni.
+$ent(x : \text{réel}) \to \lvert x\rvert$
 
-##### `ouvrirAjout`
-
-```psc
-ouvrirAjout(⟨nomLog⟩);
-```
-
-La procédure builtin `ouvrirAjout` ouvre le fichier fourni en mode ajout.
-
-##### `ouvrirÉcriture`
-
-```psc
-ouvrirÉcriture(⟨nomLog⟩);
-```
-
-La procédure builtin `ouvrirÉcriture` ouvre le fichier fourni en mode écriture.
-
-##### `ouvrirLecture`
-
-```psc
-ouvrirLecture(⟨nomLog⟩);
-```
-
-La procédure builtin `ouvrirLecture` ouvre le fichier fourni en mode lecture.
-
-##### `lire`
-
-```psc
-lire(⟨nomLog⟩, ⟨variable⟩);
-```
-
-La procédure builtin `lire` lit une valeur binaire à partir d'un fichier et l'affecte à la variable fournie.
-
-##### `écrire`
-
-```psc
-écrire(⟨nomLog⟩, ⟨expression⟩);
-```
-
-La procédure builtin `écrire` écrit en binaire la valeur de l'expression fournie dans le fichier.
-
-##### `FdF`
-
-```psc
-FdF(⟨nomLog⟩);
-```
-
-La fonction intégrée `FdF` teste l'indicateur de fin de fichier sur le fichier fourni et renvoie `vrai` s'il est défini, `faux` sinon.
-
-##### `fermer`
-
-```psc
-fermer(⟨nomLog⟩);
-```
-
-La procédure builtin `fermer` ferme le fichier fourni.
+La fonction builtin `ent(réel : x)` retourne la valeur absolue de <var>x</var>.
 
 ### Affectations
 
@@ -564,8 +497,8 @@ Toute expression suivie d'un point-virgule est une instruction valide.
 ### Variables locales
 
 ```psc
-⟨nom⟩ : ⟨type⟩;
-⟨nom1⟩, ⟨nom2⟩ : ⟨type⟩;
+⟨type⟩ : ⟨nom⟩;
+⟨type⟩ : ⟨nom1⟩, ⟨nom2⟩;
 ```
 
 Déclare une ou plusieurs **variables locales**.
@@ -573,11 +506,11 @@ Déclare une ou plusieurs **variables locales**.
 Les variables locales peuvent également avoir des [initialiseurs](#initialiseurs).
 
 ```psc
-⟨nom⟩ : ⟨type⟩ := ⟨expression⟩;
-⟨nom1⟩, ⟨nom2⟩ : ⟨type⟩ := ⟨expression⟩;
+⟨type⟩ : ⟨nom⟩ := ⟨expression⟩;
+⟨type⟩ : ⟨nom1⟩ := ⟨expression⟩, ⟨nom2⟩ := ⟨expression⟩;
 ```
 
-Lorsque plusieurs variables sont déclarées, elles sont toutes initialisées à la même valeur.
+Chaque variable déclarée est initialisée indépendamment.
 
 ### Bloc anonyme
 
@@ -597,21 +530,21 @@ Les instructions de **flux de contrôle** sont utilisées pour contrôler le flu
 
 Les **boucles** vous permettent de répéter un bloc de code plusieurs fois.
 
-#### Boucle tant que
+#### Boucle tant_que
 
 ```psc
-tant que ⟨condition⟩ faire
+tant_que ⟨condition⟩ faire
     // instructions…
-finfaire
+fin_tant_que
 ```
 
-La boucle `tant que` exécute des instructions tant que ⟨condition⟩ est vraie.
+La boucle **tant_que** exécute des instructions tant que ⟨condition⟩ est vraie.
 
 ⟨condition⟩ peut être entourée de parenthèses.
 
 ⟨condition⟩ doit être une expression booléenne ou implicitement convertible en booléen.
 
-#### Boucle faire tant que
+#### Boucle faire &hellip; tant_que
 
 ```psc
 faire
@@ -619,21 +552,7 @@ faire
 tant que ⟨condition⟩
 ```
 
-La boucle `faire` exécute les instructions à l'intérieur de la boucle au moins une fois, puis répète la boucle tant que ⟨condition⟩ est vraie.
-
-⟨condition⟩ peut être entourée de parenthèses.
-
-⟨condition⟩ doit être une expression booléenne ou implicitement convertible en booléen.
-
-#### Boucle répéter jusqu'à
-
-```psc
-répéter
-    // instructions…
-jusqu'à ⟨condition⟩
-```
-
-La boucle `répéter` exécute les instructions à l'intérieur de la boucle au moins une fois, puis répète la boucle tant que ⟨condition⟩ est fausse.
+La boucle **faire &hellip; tant_que** exécute les instructions à l'intérieur de la boucle au moins une fois, puis répète la boucle tant que ⟨condition⟩ est vraie.
 
 ⟨condition⟩ peut être entourée de parenthèses.
 
@@ -647,13 +566,13 @@ pour (⟨initialisation⟩; ⟨condition⟩; ⟨incrémentation⟩ ) faire
 fin_pour
 ```
 
-La boucle `pour` exécute les instructions à l'intérieur de la boucle.
+La boucle **pour** exécute les instructions à l'intérieur de la boucle.
 
 - ⟨initialisation⟩ est une instruction exécutée une fois au début de la boucle;
 - ⟨condition⟩ est une expression booléenne. La boucle continue tant qu'elle est vraie;
 - ⟨incrémentation⟩ est une instruction exécutée à la fin de chaque itération.
 
-Une boucle `pour` est un raccourci pour
+Une boucle **pour** est une syntaxe raccourcie pour une boucle [tant que](#boucle-tant_que)
 
 ```psc
 début
@@ -674,11 +593,11 @@ Les **alternatives** vous permettent d'exécuter différents blocs de code en fo
 ```psc
 si ⟨condition⟩ alors
     // instructions…
-sinonsi ⟨condition⟩ alors
+sinon_si ⟨condition⟩ alors
     // instructions…
 sinon
     // instructions…
-finsi
+fin_si
 ```
 
 L'instruction `si` exécute les instructions à l'intérieur du bloc `alors` si ⟨condition⟩ est `vrai`.
@@ -687,9 +606,9 @@ L'instruction `si` exécute les instructions à l'intérieur du bloc `alors` si 
 
 ⟨condition⟩ doit être une expression booléenne ou implicitement convertible en booléen.
 
-Les blocs `sinonsi` sont facultatifs. Elles sont exécutées si le bloc `si` précédent est `faux` et que la ⟨condition⟩ du bloc `sinonsi` actuel est `vrai`.
+Les blocs `sinon_si` sont facultatifs. Elles sont exécutées si le bloc `si` précédent est `faux` et que la ⟨condition⟩ du bloc `sinon_si` actuel est `vrai`.
 
-Le bloc `sinon` est optionnel. Il est exécuté si tous les blocs `si` et `sinonsi` précédents sont `faux`.
+Le bloc `sinon` est optionnel. Il est exécuté si tous les blocs `si` et `sinon_si` précédents sont `faux`.
 
 #### Selon
 

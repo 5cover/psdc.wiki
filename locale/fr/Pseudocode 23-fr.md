@@ -244,6 +244,8 @@ tableau[⟨longueur⟩] de ⟨type-element⟩
 
 Les **tableaux** sont utilisés pour représenter des collections de valeurs de même type.
 
+Les tableaux commencent à l'indice 1.
+
 - ⟨longueur⟩ est une expression unique ou une liste d'expressions séparées par des virgules qui s'évaluent au moment de la compilation à une valeur `entier`. Elles définissent la longueur de chaque dimension du tableau.
 - ⟨type-element⟩ est le type des éléments du tableau.
 
@@ -416,7 +418,7 @@ type t_personne = structure début
     age : entier;
 fin;
 
-type t_fileDAttente = tableau[50] de t_personne;
+type t_fileAttente = tableau[50] de t_personne;
 ```
 
 ## Instructions
