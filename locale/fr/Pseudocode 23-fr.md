@@ -342,7 +342,7 @@ fin B := {
 ### Procédures
 
 ```psc
-procedure ⟨nom⟩(⟨paramètres-formels⟩) c'est début
+procédure ⟨nom⟩(⟨paramètres-formels⟩) c'est début
     // instructions…
 fin
 ```
@@ -354,7 +354,7 @@ Elles peuvent avoir zéro ou plusieurs [paramètres formels](#paramètres-formel
 #### Exemple
 
 ```psc
-procedure sayHello(entF name : chaîne) c'est début
+procédure sayHello(entF name : chaîne) c'est début
     écrireÉcran("Hello ", name);
 fin
 ```
@@ -362,13 +362,13 @@ fin
 ### Fonctions
 
 ```psc
-function ⟨nom⟩(⟨paramètres-formels⟩) délivre ⟨type⟩ c'est début
+fonction ⟨nom⟩(⟨paramètres-formels⟩) délivre ⟨type⟩ c'est début
     // instructions…
     retourne ⟨valeur⟩;
 fin
 ```
 
-**Les fonctions** regroupent et réutilisent des instructions qui exécutent une tâche spécifique et renvoient une valeur. Elles sont définies comme suit&nbsp;:
+**Les fonctions** regroupent et réutilisent des instructions qui exécutent une tâche spécifique et renvoient une valeur.
 
 Comme les procédures, les fonctions peuvent avoir zéro ou plusieurs [paramètres formels](#paramètres-formels).
 
@@ -806,7 +806,7 @@ Les **paramètres effectifs** sont les valeurs effectives passées à une foncti
 Syntaxe :
 
 ```psc
-⟨mode-formel⟩ ⟨nom⟩
+⟨mode-effectif⟩ ⟨nom⟩
 ```
 
 ### Modes de paramètres

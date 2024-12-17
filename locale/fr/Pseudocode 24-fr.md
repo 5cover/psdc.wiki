@@ -5,7 +5,7 @@
 ## Table des matières
 
 - [Table des matières](#table-des-matières)
-- [Avant-propos — Le Pseudocode et Vous](#avant-propos--le-pseudocode-et-vous)
+- [Avant-propos — Le Pseudocode et vous](#avant-propos--le-pseudocode-et-vous)
 - [Changelog](#changelog)
 - [Règles d'orthographe](#règles-dorthographe)
 - [Espaces blancs](#espaces-blancs)
@@ -38,9 +38,14 @@
     - [Exemple](#exemple-3)
     - [Initialiseurs](#initialiseurs)
   - [Procédures](#procédures)
-    - [Exemple](#exemple-4)
+    - [Exemples](#exemples-1)
   - [Fonctions](#fonctions)
-    - [Exemple](#exemple-5)
+    - [Exemples](#exemples-2)
+  - [Paramètres](#paramètres)
+    - [Entrée (par défaut)](#entrée-par-défaut)
+    - [Sortie ou entrée/sortie](#sortie-ou-entréesortie)
+  - [Paramètres formels](#paramètres-formels)
+  - [Paramètres effectifs](#paramètres-effectifs)
   - [Prototypes](#prototypes)
   - [Alias ​​de type](#alias-de-type)
 - [Instructions](#instructions)
@@ -62,6 +67,9 @@
     - [Si](#si)
     - [Selon](#selon)
 - [Expressions](#expressions)
+  - [Appels](#appels)
+  - [Opérations](#opérations)
+  - [Conversions](#conversions)
   - [Valeurs](#valeurs)
     - [Chaînes](#chaînes)
     - [Caractères](#caractères)
@@ -69,15 +77,8 @@
     - [Entiers](#entiers)
     - [Réels](#réels)
     - [Booléens](#booléens)
-  - [Opérations](#opérations)
-  - [Appels](#appels)
-  - [Conversions](#conversions)
-- [Paramètres](#paramètres)
-  - [Paramètres formels](#paramètres-formels)
-  - [Paramètres effectifs](#paramètres-effectifs)
-  - [Modes de paramètres](#modes-de-paramètres)
 
-## Avant-propos &mdash; Le Pseudocode et Vous
+## Avant-propos &mdash; Le Pseudocode et vous
 
 Cette nouvelle révision du fameux langage Pseudocode se concentre sur un mot d'ordre : **familiarité**
 
@@ -109,11 +110,8 @@ Finis les constructions ésotériques et les choix syntaxiques obscurs (enfin pr
 - La boucle [pour](#boucle-pour) a été simplifiée
 - Les parenthèses sont désormais obligatoires autoures des conditions de [flux de contrôle](#flux-de-contrôle)
 - Mot clé `finselon` ([selon](#selon)) renommé en `fin_selon`
-
 - [Procédures](#procédures) et [fonctions](#fonctions) : suppression des modes de paramètre, simplification des paramètres en sortie/entrée sortie
   - Préfixe explicite des paramètres en sortie formels et effectifs
-
-todo: appliquer les changements au standard below
 
 ## Règles d'orthographe
 
@@ -297,15 +295,15 @@ Le contenu d'une structure consiste en une liste de déclarations de variables.
 Exemples (utilisant les [alias de types](#alias-de-type))&nbsp;:
 
 ```psc
-type t_personne = structure début
+type structure début
     nom, prenom : chaîne(50);
     age : entier;
-fin;
+fin : t_personne;
 
-type t_classe = structure début
+type structure début
     libelle : chaîne(20);
     eleves : tableau[35] de t_personne;
-fin;
+fin : t_classe;
 ```
 
 ## Déclarations
@@ -360,7 +358,7 @@ fin B := {
 ### Procédures
 
 ```psc
-procedure ⟨nom⟩(⟨paramètres-formels⟩) début
+procédure ⟨nom⟩(⟨paramètres-formels⟩) début
     // instructions…
 fin
 ```
@@ -369,34 +367,96 @@ Les **procédures** regroupent et réutilisent des instructions qui exécutent u
 
 Elles peuvent avoir zéro ou plusieurs [paramètres formels](#paramètres-formels).
 
-#### Exemple
+#### Exemples
 
 ```psc
-procedure sayHello(entF name : chaîne) début
-    écrireÉcran("Hello ", name);
+procédure sayHello(entF name : chaîne) début
+    écrire("Hello ", name);
+fin
+```
+
+```psc
+procédure add(entier : a, b, sortie entier : r) début
+    r := a + b;
 fin
 ```
 
 ### Fonctions
 
 ```psc
-function ⟨nom⟩(⟨paramètres-formels⟩) délivre ⟨type⟩ début
+fonction ⟨nom⟩(⟨liste-paramètres-formels⟩) délivre ⟨type⟩ début
     // instructions…
     retourne ⟨valeur⟩;
 fin
 ```
 
-**Les fonctions** regroupent et réutilisent des instructions qui exécutent une tâche spécifique et renvoient une valeur. Elles sont définies comme suit&nbsp;:
+**Les fonctions** regroupent et réutilisent des instructions qui exécutent une tâche spécifique et renvoient une valeur.
 
-Comme les procédures, les fonctions peuvent avoir zéro ou plusieurs [paramètres formels](#paramètres-formels).
+⟨liste-paramètres-formels⟩ est une liste de 0 ou plus [paramètres formels](#paramètres-formels) séparés par des virgules.
 
-#### Exemple
+#### Exemples
 
 ```psc
-fonction add(entF a : entier, entF b : entier) délivre entier début
+fonction carré(réel : a) délivre réel début
+    retourn a * a;
+fin
+```
+
+```psc
+fonction add(entier : a, entier : b) délivre entier début
+// + court : entier a, b
     retourne a + b;
 fin
 ```
+
+```psc
+fonction nb_jours_depuis_dernier_accident() délivre entier début
+    retourne 0;
+fin
+```
+
+### Paramètres
+
+Les paramètres d'une fonction sont des variables accessibles dans le corps d'une fonction ou d'une procédure. Leur valeur est passée à l'appel.
+
+#### Entrée (par défaut)
+
+Les paramètres effectifs en **entréee** sont passés par **valeur**. Cela signifie que la fonction reçoit une copie de la valeur qu'elle peut modifier sans conséquences extérieures.
+
+#### Sortie ou entrée/sortie
+
+Les paramètres effectifs en **sortie** ou en **entrée/sortie** sont passés par **référence**. Cela signifie que les modifications effectuées dans la fonction/procédure persistent après son retour, puisque c'est la même mémoire qui est manipulée, et non pas une copie.
+
+La différence entre les paramètres en sortie et en entrée/sortie est que la fonction/procédure n'utilise pas la valeur d'un paramètre en sortie, elle ne fait que l'affecter.
+
+La valeur passée à un paramètre en **sortie** peut donc être (et sera généralement) indéfinie (telle qu'une variable non assignéee).
+
+Pour utiliser un paramètre en sortie dans le corps de la fonction, préfixer son nom par le mot-clé `sortie`.
+
+Exemple&nbsp;:
+
+```psc
+// x := 5; // erreur
+sortie x := 5;
+```
+
+### Paramètres formels
+
+1. `⟨type⟩ : ⟨nom⟩`
+2. `sortie ⟨type⟩ : ⟨nom⟩`
+
+Les **paramètres formels** d'une fonction ou d'une procédure définissent les valeurs qu'elle attend recevoir de l'appelant.
+
+Comme pour les variables, pour définir plusieurs paramètres, ⟨nom⟩ peut être plusieurs noms séparés par des virgules.
+
+La seconde forme définit un [paramètre en sortie](#sortie-ou-entréesortie).
+
+### Paramètres effectifs
+
+1. `⟨expression⟩`
+2. `sortie ⟨expression⟩`
+
+La seconde forme passe un [paramètre en sortie](#sortie-ou-entréesortie).
 
 ### Prototypes
 
@@ -627,7 +687,66 @@ Les cas ne définissent pas leur propre portée, donc attention aux collisions d
 
 ## Expressions
 
-Une expression est une combinaison de valeurs, de variables, d'opérateurs et de fonctions qui est évaluée pour produire un résultat. Les expressions sont des éléments fondamentaux en programmation et sont utilisées pour effectuer des calculs, prendre des décisions et manipuler des données.
+### Appels
+
+```psc
+nomFonction(⟨liste-paramètres-effectifs⟩)
+```
+
+Les appels sont utilisés pour invoquer des fonctions et des procédures. Ce sont des expressions qui donnent une valeur. Lors de l'appel d'une procédure, la valeur de l'expression est du type **void** et l'utiliser provoque une erreur.
+
+⟨liste-paramètres-effectifs⟩ est une liste de 0 ou plus [paramètres effectifs](#paramètres-effectifs) séparés par des virgules.
+
+### Opérations
+
+Le tableau suivant répertorie la priorité et l'associativité de chaque opérateur. Les opérateurs sont répertoriés de haut en bas, par ordre de priorité décroissant.
+
+| Priorité | Opérateur                    | Description                                                                                                                  | Associativité      |
+| :------: | ---------------------------- | ---------------------------------------------------------------------------------------------------------------------------- | ------------------ |
+|    1     | `()`<br>`[]`<br>`.`          | Appel de fonction/procédure<br>Indice de tableau<br>Accès au composant de structures                                         | De gauche à droite |
+|    2     | `+` `-`<br>`NON`<br>`(type)` | Plus et moins unaires<br>Négation logique ou bit-à-bit<br>Cast                                                               | De droite à gauche |
+|    3     | `*` `/` `%`                  | Multiplication, division et reste                                                                                            | De gauche à droite |
+|    4     | `+` `-`                      | Addition et soustraction                                                                                                     | De gauche à droite |
+|    5     | `<` `<=`<br>`>` `>=`         | Pour les opérateurs relationnels &lt; et &le; respectivement<br>Pour les opérateurs relationnels &gt; et &ge; respectivement | De gauche à droite |
+|    6     | `==` `!=`                    | Pour les opérateurs relationnels &equals; et &ne; respectivement                                                             | De gauche à droite |
+|    7     | `XOR`                        | Disjonction exclusive (OU exclusif) logique ou bit-à-bit                                                                     | De gauche à droite |
+|    8     | `ET`                         | Conjonction (ET) logique ou bit-à-bit                                                                                        | De gauche à droite |
+|    9     | `OU`                         | Disjonction (OU) logique ou bit-à-bit logique                                                                                | De gauche à droite |
+
+Lors de l'analyse d'une expression, un opérateur répertorié sur une ligne sera lié plus étroitement (comme par des parenthèses) à ses arguments que tout opérateur répertorié sur une ligne plus bas. Par exemple, l'expression `a + b * c` est analysée comme `a + (b * c)`, et non comme `(a + b) * c`.
+
+Les opérateurs qui se trouvent dans la même cellule (il peut y avoir plusieurs lignes d'opérateurs répertoriées dans une cellule) sont évalués avec la même priorité, dans la direction donnée.
+
+### Conversions
+
+Voici un graphique des conversions autorisées entre les types.
+
+```mermaid
+flowchart LR
+booléen -.faux &rarr; 0<br>vrai &rarr; 1.-> entier
+entier -.0 &rarr; faux<br>&ne;0 &rarr; vrai.-> booléen
+caractère -.définie par l'implémentation.-> entier
+entier -.définie par l'implémentation.-> caractère
+chaîneN["chaîne(<var>N</var>)"] --> chaîne
+chaîneN ==Chaîne plus grande (<var>n</var> > 0)==> chaîneN2["chaîne(<var>N</var> + <var>n</var>) "]
+entier --> réel
+réel -.arrondir vers zéro .->entier
+nomFichierLog
+tableaux["<em>n'importe quel tableau</em>"]
+structures["<em>n'importe quelle structure</em>"]
+```
+
+| Forme du lien | Type de conversion                     |
+| ------------- | -------------------------------------- |
+| Solide        | implicite                              |
+| Pointillé     | explicite (avec syntaxe de conversion) |
+| Épais         | affectation uniquement                 |
+
+---
+
+Lorsqu'une conversion est **définie par l'implémentation**, le résultat dépend des règles de le langage cible.
+
+Lorsque le résultat d'une conversion n'est pas spécifié, l'identité est supposée.
 
 ### Valeurs
 
@@ -676,94 +795,3 @@ Les littéraux de réel sont exprimés sous forme de séquence de chiffres déci
 #### Booléens
 
 Les booléens sont soit `vrai` (true) soit `faux` (false).
-
-### Opérations
-
-Le tableau suivant répertorie la priorité et l'associativité de chaque opérateur. Les opérateurs sont répertoriés de haut en bas, par ordre de priorité décroissant.
-
-| Priorité | Opérateur                    | Description                                                                                                                  | Associativité      |
-| :------: | ---------------------------- | ---------------------------------------------------------------------------------------------------------------------------- | ------------------ |
-|    1     | `()`<br>`[]`<br>`.`          | Appel de fonction/procédure<br>Indice de tableau<br>Accès au composant de structures                                         | De gauche à droite |
-|    2     | `+` `-`<br>`NON`<br>`(type)` | Plus et moins unaires<br>Négation logique ou bit-à-bit<br>Cast                                                               | De droite à gauche |
-|    3     | `*` `/` `%`                  | Multiplication, division et reste                                                                                            | De gauche à droite |
-|    4     | `+` `-`                      | Addition et soustraction                                                                                                     | De gauche à droite |
-|    5     | `<` `<=`<br>`>` `>=`         | Pour les opérateurs relationnels &lt; et &le; respectivement<br>Pour les opérateurs relationnels &gt; et &ge; respectivement | De gauche à droite |
-|    6     | `==` `!=`                    | Pour les opérateurs relationnels &equals; et &ne; respectivement                                                             | De gauche à droite |
-|    7     | `XOR`                        | Disjonction exclusive (OU exclusif) logique ou bit-à-bit                                                                     | De gauche à droite |
-|    8     | `ET`                         | Conjonction (ET) logique ou bit-à-bit                                                                                        | De gauche à droite |
-|    9     | `OU`                         | Disjonction (OU) logique ou bit-à-bit logique                                                                                | De gauche à droite |
-
-Lors de l'analyse d'une expression, un opérateur répertorié sur une ligne sera lié plus étroitement (comme par des parenthèses) à ses arguments que tout opérateur répertorié sur une ligne plus bas. Par exemple, l'expression `a + b * c` est analysée comme `a + (b * c)`, et non comme `(a + b) * c`.
-
-Les opérateurs qui se trouvent dans la même cellule (il peut y avoir plusieurs lignes d'opérateurs répertoriées dans une cellule) sont évalués avec la même priorité, dans la direction donnée.
-
-### Appels
-
-```psc
-nomFonction(⟨arg1⟩, ⟨arg2⟩, …)
-```
-
-Les appels sont utilisés pour invoquer des fonctions et des procédures. Ce sont des expressions qui donnent une valeur. Lors de l'appel d'une procédure, la valeur produite est de type `void` et ne peut pas être utilisée.
-
-⟨arg1⟩, ⟨arg2⟩, &hellip; sont des [paramètres effectifs](#paramètres-effectifs).
-
-### Conversions
-
-Voici un graphique des conversions autorisées entre les types.
-
-```mermaid
-flowchart LR
-booléen -.faux &rarr; 0<br>vrai &rarr; 1.-> entier
-entier -.0 &rarr; faux<br>&ne;0 &rarr; vrai.-> booléen
-caractère -.définie par l'implémentation.-> entier
-entier -.définie par l'implémentation.-> caractère
-chaîneN["chaîne(<var>N</var>)"] --> chaîne
-chaîneN ==Chaîne plus grande (<var>n</var> > 0)==> chaîneN2["chaîne(<var>N</var> + <var>n</var>) "]
-entier --> réel
-réel -.arrondir vers zéro .->entier
-nomFichierLog
-tableaux["<em>n'importe quel tableau</em>"]
-structures["<em>n'importe quelle structure</em>"]
-```
-
-| Forme du lien | Type de conversion                     |
-| ------------- | -------------------------------------- |
-| Solide        | implicite                              |
-| Pointillé     | explicite (avec syntaxe de conversion) |
-| Épais         | affectation uniquement                 |
-
----
-
-Lorsqu'une conversion est **définie par l'implémentation**, le résultat dépend des règles de le langage cible.
-
-Lorsque le résultat d'une conversion n'est pas spécifié, l'identité est supposée.
-
-## Paramètres
-
-### Paramètres formels
-
-Les **paramètres formels** définissent les données qu'une fonction/procédure attend de l'appelant.
-
-Syntaxe :
-
-```psc
-⟨mode-formel⟩ ⟨nom⟩ : ⟨type⟩
-```
-
-### Paramètres effectifs
-
-Les **paramètres effectifs** sont les valeurs effectives passées à une fonction/procédure, conformément à ses paramètres formels.
-
-Syntaxe :
-
-```psc
-⟨mode-formel⟩ ⟨nom⟩
-```
-
-### Modes de paramètres
-
-| nom           | mode formel  | mode effectif | description                                                                                 |
-| ------------- | ------------ | ------------- | ------------------------------------------------------------------------------------------- |
-| entrée        | `entF`       | `entE`        | La valeur est copiée depuis l'appelant.                                                     |
-| sortie        | `sortF`      | `sortE`       | La fonction/procédure initialise la valeur. La valeur est indéfinie avant d'être assignée. |
-| entrée/sortie | `entF/sortF` | `entE/sortE`  | La fonction/procédure peut muter la valeur du côté de l'appelant.                           |

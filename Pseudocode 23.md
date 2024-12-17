@@ -361,7 +361,7 @@ function ⟨name⟩(⟨formal-parameters⟩) délivre ⟨type⟩ c'est début
 fin
 ```
 
-**Functions** group together and reuse statements that perform a specific task and return a value. They are defined as follows:
+**Functions** group together and reuse statements that perform a specific task and return a value.
 
 Like procedures, functions can have zero or more [formal parameters](#formal-parameters).
 
