@@ -6,7 +6,7 @@
 
 - [Table of contents](#table-of-contents)
 - [Foreword — Pseudocode and You](#foreword--pseudocode-and-you)
-- [Main differences with Pseudocode 23](#main-differences-with-pseudocode-23)
+- [Main differences with Pseudocode 23](#main-differences-with-Pseudocode 23)
 
 ## Foreword &mdash; Pseudocode and You
 

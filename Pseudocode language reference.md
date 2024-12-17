@@ -6,5 +6,5 @@ The Language is published in several versions, listed in the following table (st
 
 | Name                              | Effective duration | Codename |
 | --------------------------------- | ------------------ | -------- |
-| [Pseudocode 24](pseudocode-24.md) | 2023-              | CLM-T    |
-| [Pseudocode 23](pseudocode-23.md) | 2023-2024          | FVR-0    |
+| [Pseudocode 24](<Pseudocode 24>) | 2023-              | CLM-T    |
+| [Pseudocode 23](<Pseudocode 23>) | 2023-2024          | FVR-0    |

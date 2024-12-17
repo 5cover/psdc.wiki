@@ -8,7 +8,7 @@ Ce document fournit une liste exhaustive de ces "ajouts notables".
 
 ## Conversions de type
 
-Il est parfois nécessaire de convertir des valeurs d'un type à un autre. Cela peut être fait avec une syntaxe de type C pour la conversion de type, ou via des conversions implicites. [Plus d'informations](Conversions.md)
+Il est parfois nécessaire de convertir des valeurs d'un type à un autre. Cela peut être fait avec une syntaxe de type C pour la conversion de type, ou via des conversions implicites.
 
 ## Directives
 

@@ -6,5 +6,5 @@ Le langage est publié en plusieurs versions, listées dans le tableau suivant (
 
 | Nom                               | Durée effective | Nom de code |
 | --------------------------------- | --------------- | ----------- |
-| [Pseudocode 24](pseudocode-24.md) | 2023-           | CLM-T       |
-| [Pseudocode 23](pseudocode-23.md) | 2023-2024       | FVR-0       |
+| [Pseudocode 24](<Pseudocode 24-fr>) | 2023-           | CLM-T       |
+| [Pseudocode 23](<Pseudocode 23-fr>) | 2023-2024       | FVR-0       |

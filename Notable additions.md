@@ -8,7 +8,7 @@ This document provides an exhaustive list of these "notable additions".
 
 ## Type conversions
 
-Sometimes it is necessary to convert values from one type to another. This can be done with a C-like syntax for type casting, or through implicit conversions. [More details](Conversions.md)
+Sometimes it is necessary to convert values from one type to another. This can be done with a C-like syntax for type casting, or through implicit conversions.
 
 ## Directives
 

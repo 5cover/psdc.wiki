@@ -1,6 +1,6 @@
 # Pseudocode 23 (codename FVR-0)
 
-[Formal grammar](/grammar/pseudocode-23.md)
+[Formal grammar](</grammar/Pseudocode 23>)
 
 This is the first ever Pseudocode standard revision. Cheers!
 
@@ -11,7 +11,6 @@ This is the first ever Pseudocode standard revision. Cheers!
 
 ## Table of contents
 
-- [Table of contents](#table-of-contents)
 - [Spelling rules](#spelling-rules)
 - [Whitespace](#whitespace)
 - [Identifiers](#identifiers)
@@ -21,11 +20,8 @@ This is the first ever Pseudocode standard revision. Cheers!
   - [Multi-line](#multi-line)
 - [Compiler directives](#compiler-directives)
   - [assert](#assert)
-    - [Example](#example)
   - [eval expr](#eval-expr)
-    - [Example](#example-1)
   - [eval type](#eval-type)
-    - [Example](#example-2)
 - [Types](#types)
   - [Primitives](#primitives)
     - [`entier`](#entier)
@@ -40,12 +36,9 @@ This is the first ever Pseudocode standard revision. Cheers!
 - [Declarations](#declarations)
   - [Main program](#main-program)
   - [Constants](#constants)
-    - [Example](#example-3)
     - [Initializers](#initializers)
   - [Procedures](#procedures)
-    - [Example](#example-4)
   - [Functions](#functions)
-    - [Example](#example-5)
   - [Prototypes](#prototypes)
   - [Type aliases](#type-aliases)
 - [Statements](#statements)

@@ -2,7 +2,7 @@
 
 Liens rapides:
 
-- [Documentation ligne de commnade compilateur](<Compiler CLI>)
-- [Référence du langage Pseudocode](<Pseudocode Language Reference>)
-  - [Pseudocode 23](<Pseudocode 23>)
-  - [Pseudocode 24](<Pseudocode 24>)
+- [Documentation ligne de commande compilateur](<Compiler CLI-fr>)
+- [Référence du langage Pseudocode](<Pseudocode Language Reference-fr>)
+  - [Pseudocode 23](<Pseudocode 23-fr>)
+  - [Pseudocode 24](<Pseudocode 24-fr>)
