@@ -1,5 +1,7 @@
 # Pseudocode 23 (nom de code FVR-0)
 
+[Grammaire formelle](/grammar/pseudocode-23.md)
+
 Il s'agit de la toute première révision de la norme Pseudocode. Santé !
 
 **Durée d'effet** : année universitaire 2023 – 2024

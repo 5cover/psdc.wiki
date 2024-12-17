@@ -1,4 +1,4 @@
-# Pseudocode 24 (codenom CLM-T)
+# Pseudocode 24 (nom de code CLM-T)
 
 **Effective duration** : university year 2024 &ndash; 2025
 
