@@ -1,6 +1,6 @@
 # Pseudocode 23 (codename FVR-0)
 
-[Formal grammar](<grammar/23>)
+[Formal grammar](<Pseudocode 23 grammar>)
 
 This is the first ever Pseudocode standard revision. Cheers!
 

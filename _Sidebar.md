@@ -1,6 +1,5 @@
 # [🇺🇸](Home) [🇫🇷](Home-fr)
 ### [Home](Home)
-### [Formal grammar](<Formal grammar>)
 ### [The Zen of Pseudocode](<The Zen of Pseudocode>)
 ### [Pseudocode language reference](<Pseudocode language reference>)
 - [Pseudocode 23](<Pseudocode 23>)
