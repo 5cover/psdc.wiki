@@ -4,7 +4,7 @@ Le Pseudocode de l'IUT de Lannion (souvent abrégé en *Pseudocode*) est un lang
 
 Le langage est publié en plusieurs versions, listées dans le tableau suivant (en commençant par la plus récente)
 
-| Nom                               | Durée effective | Nom de code |
-| --------------------------------- | --------------- | ----------- |
-| [Pseudocode 24](<Pseudocode 24-fr>) | 2023-           | CLM-T       |
-| [Pseudocode 23](<Pseudocode 23-fr>) | 2023-2024       | FVR-0       |
+| Nom                                 | Durée effective | Nom de code | Statut                              |
+| ----------------------------------- | --------------- | ----------- | ----------------------------------- |
+| [Pseudocode 24](<Pseudocode 24-fr>) | 2023-           | CLM-T       | En développement                    |
+| [Pseudocode 23](<Pseudocode 23-fr>) | 2023-2024       | FVR-0       | Obsolète, implémentation incomplète |

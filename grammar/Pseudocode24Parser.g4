@@ -81,8 +81,7 @@ alternative_clause: paren_expr Then stmt;
 
 switch: Switch paren_expr Do switch_case* switch_default? EndSwitch;
 switch_case: When expr (Or expr)* Implies stmt*;
-switch_default : When Other Implies stmt*;
-
+switch_default: When Other Implies stmt*;
 
 assignment: lvalue AssignTo expr EndStmt;
 
@@ -111,6 +110,7 @@ braced_initializer_item
     : compiler_directive
     | (designator+ AssignTo)? initializer
 ;
+designator: component | indice;
 
 write: Write LParen (expr Comma)* expr? RParen EndStmt;
 
@@ -146,9 +146,10 @@ expr_add: expr_mult ((Minus | Plus) expr_mult)*;
 expr_mult: expr_unary ((Mul | Div | Mod) expr_unary)*;
 expr_unary: (Plus | Minus | Not | LParen type RParen)* expr_primary;
 expr_primary: lvalue | terminal_rvalue;
+
 lvalue: array_subscript | component_access | terminal_lvalue;
 terminal_rvalue: paren_expr | terminal_lvalue | call | literal;
-array_subscript: terminal_rvalue index+;
+array_subscript: terminal_rvalue indice+;
 component_access: terminal_rvalue component+;
 terminal_lvalue: LParen lvalue RParen | Out? Identifier;
 
@@ -163,7 +164,7 @@ type
     | Integer                               # integer
     | Real                                  # real
     | String (LParen length = expr RParen)? # string
-    | Array LParen type RParen index+       # array
+    | Array LParen type RParen indice+      # array
     | Structure Begin (
         compiler_directive
         | var_decl
@@ -179,7 +180,6 @@ literal
     | LiteralCharacter
     | LiteralInteger
 ;
-index: LBracket expr RBracket;
-component: Dot Identifier;
+indice: LBracket expr RBracket;
 
-designator: component | index;
+component: Dot Identifier;

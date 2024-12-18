@@ -811,8 +811,8 @@ Syntaxe :
 
 ### Modes de paramètres
 
-| nom           | mode formel  | mode effectif | description                                                                                 |
-| ------------- | ------------ | ------------- | ------------------------------------------------------------------------------------------- |
-| entrée        | `entF`       | `entE`        | La valeur est copiée depuis l'appelant.                                                     |
+| nom           | mode formel  | mode effectif | description                                                                                |
+| ------------- | ------------ | ------------- | ------------------------------------------------------------------------------------------ |
+| entrée        | `entF`       | `entE`        | La valeur est copiée depuis l'appelant.                                                    |
 | sortie        | `sortF`      | `sortE`       | La fonction/procédure initialise la valeur. La valeur est indéfinie avant d'être assignée. |
-| entrée/sortie | `entF/sortF` | `entE/sortE`  | La fonction/procédure peut muter la valeur du côté de l'appelant.                           |
+| entrée/sortie | `entF/sortF` | `entE/sortE`  | La fonction/procédure peut muter la valeur du côté de l'appelant.                          |
