@@ -302,7 +302,7 @@ fin : t_personne;
 
 type structure début
     libelle : chaîne(20);
-    eleves : tableau[35] de t_personne;
+    eleves : tableau(t_personne)[35];
 fin : t_classe;
 ```
 
@@ -335,7 +335,7 @@ Les **constantes** désignent des valeurs connues au moment de la compilation.
 #### Exemple
 
 ```psc
-constante réel PI := 3.14159;
+constante réel : PI := 3.14159;
 ```
 
 #### Initialiseurs
@@ -345,11 +345,11 @@ Les **initialiseurs** initialisent les variables ou les constantes de types comp
 Ils suivent principalement la syntaxe et les règles d'initialisation entre accolades du C.
 
 ```psc
-constant tableau[10] de entier A = { 1,2,3,4,5,6,7,8,9,10 };
+constant tableau(entier)[10] A = { 1,2,3,4,5,6,7,8,9,10 };
 
 constante structure début
     x: entier;
-    c: tableau [4] de caractère;
+    c: tableau(caractère)[4];
 fin B := {
     1
 };
@@ -478,6 +478,8 @@ type ⟨type⟩ : ⟨nom⟩;
 
 Les **alias de type** dénomment un nouveau type, afin d'ajouter un niveau d'abstraction et d'améliorer la sémantique du code.
 
+Comme pour les variables, pour définir plusieurs alias sur le même type, ⟨nom⟩ peut être plusieurs noms séparés par des virgules.
+
 Exemple :
 
 ```psc
@@ -495,7 +497,7 @@ type structure début
     age : entier;
 fin : t_personne;
 
-type tableau[50] de t_personne : t_fileAttente;
+type tableau(t_personne)[50] : t_fileAttente;
 ```
 
 ## Instructions
@@ -594,7 +596,7 @@ Les **boucles** vous permettent de répéter un bloc de code plusieurs fois.
 ```psc
 tant_que (⟨condition⟩) faire
     // instructions…
-fin_tant_que;
+fin_tant_que
 ```
 
 La boucle **tant_que** exécute des instructions tant que ⟨condition⟩ est vraie.
@@ -666,10 +668,10 @@ Le bloc `sinon` est optionnel. Il est exécuté si tous les blocs `si` et `sinon
 #### Selon
 
 ```psc
-selon ⟨expression⟩ c'est
+selon (⟨expression⟩) faire
     quand ⟨valeur⟩ =>
         // instructions…
-    quand ⟨valeur⟩ =>
+    quand ⟨valeur⟩ ou ⟨valeur⟩ =>
         // instructions…
     quand autre =>
         // instructions…
@@ -678,11 +680,9 @@ fin_selon
 
 L'instruction `selon` exécute le bloc `quand` dont la ⟨valeur⟩ est égale à la valeur de ⟨expression⟩, ou le bloc `quand autre` si aucun des blocs `quand` ne correspond.
 
-Le type de ⟨expression⟩ doit prendre en charge l'opérateur `==`.
+Les ⟨valeur⟩ de chaque cas doivent être connues au moment de la compilation et supporter l'opération `==` avec ⟨expression⟩.
 
-La ⟨valeur⟩ de chaque cas doit être connus au moment de la compilation et du même type que ⟨expression⟩.
-
-Les cas ne définissent pas leur propre portée, donc attention aux collisions de noms de variables.
+Les cas ne définissent implicitement pas leur propre portée, donc attention aux collisions de noms de variables.
 
 ## Expressions
 

@@ -18,78 +18,120 @@ decl
     | type_def
 ;
 
-nop: Semicolon;
+nop: EndStmt;
 
 compiler_directive
-    : NumberSign (
+    : BeginDirective (
         Assert expr expr?
         | Eval ( Expr expr | Type type)
     )
 ;
 
-constant_def: Constante type declarator_init_list;
+constant_def: Constant type IsTheTypeOf declarator_init_list EndStmt;
 
-function_decl: function_sig Semicolon;
+function_decl: function_sig EndStmt;
 function_def: function_sig stmt;
 function_sig
-    : Fonction identifier LParen formal_parameter_list RParen Delivre type
+    : Function Identifier LParen formal_param_list RParen Returns type
 ;
 
-procedure_decl: procedure_sig Semicolon;
+procedure_decl: procedure_sig EndStmt;
 procedure_def: procedure_sig stmt;
-procedure_sig: Procedure identifier LParen formal_parameter_list RParen;
+procedure_sig: Procedure Identifier LParen formal_param_list RParen;
 
-formal_parameter_list: (formal_parameter Comma)* formal_parameter?;
-formal_parameter: Sortie? type Colon identifier;
+formal_param_list: (formal_param Comma)* formal_param?;
+formal_param: Out? type IsTheTypeOf Identifier;
 
-type_def: Type type Colon identifier_list Semicolon;
+type_def: Type type IsTheTypeOf identifier_list EndStmt;
 
-main_program: Programme identifier Cest compound_stmt;
+main_program: Program Identifier Begin stmt End;
 
 stmt
-    : compound_stmt
+    : compiler_directive
+    | compound_stmt
     | expr_stmt
     | alternative
+    | switch
     | assignment
-    | compiler_directive
+    | while_loop
     | do_while_loop
     | for_loop
+    | local_var_decl
+    | nop
+    | return
+    | read
+    | write
+    | write
+    | read
+    | trunc
 ;
-compound_stmt: Debut stmt* Fin;
-expr_stmt: expr Semicolon;
+
+compound_stmt: Begin stmt* End;
+
+expr_stmt: expr EndStmt;
+
 alternative
-    : Si alternative_clause (
-        SinonSi alternative_clause
+    : If alternative_clause (
+        ElseIf alternative_clause
     )* (
-        Sinon stmt
-    )? FinSi
+        Else stmt
+    )? EndIf
 ;
-alternative_clause: LParen expr RParen Alors stmt;
-assignment: lvalue ColonEqual expr Semicolon;
-do_while_loop: Faire stmt TantQue LParen Expr RParen Semicolon;
+alternative_clause: paren_expr Then stmt;
+
+switch: Switch paren_expr Do switch_case* switch_default? EndSwitch;
+switch_case: When expr (Or expr)* Implies stmt*;
+switch_default : When Other Implies stmt*;
+
+
+assignment: lvalue AssignTo expr EndStmt;
+
+while_loop: While paren_expr Do stmt EndWhile;
+
+do_while_loop: Do stmt While paren_expr EndStmt;
+
 for_loop
-    : Pour LParen initialization = assignment? Semicolon condition = expr? Semicolon increment = assignment? RParen Faire
-        stmt FinPour
+    : For LParen initialization = assignment? EndStmt condition = expr? EndStmt increment = assignment? RParen Do stmt
+        EndFor
 ;
-local_variable: type Colon declarator_list;
 
-initializer: expr;
+local_var_decl: type IsTheTypeOf declarator_list EndStmt;
 
-type:;
+return: Return expr;
 
-identifier_list: identifier (Comma identifier)* Comma?;
-identifier: Identifier;
+initializer: expr | braced_initializer;
+
+braced_initializer
+    : LBrace (
+        braced_initializer_item Comma
+    )* braced_initializer_item? RBrace
+;
+
+braced_initializer_item
+    : compiler_directive
+    | (designator+ AssignTo)? initializer
+;
+
+write: Write LParen (expr Comma)* expr? RParen EndStmt;
+
+read: lvalue (Equal | AssignTo) Read LParen RParen EndStmt;
+
+trunc: Trunc paren_expr EndStmt;
+
+var_decl: type IsTheTypeOf identifier_list EndStmt;
+
+identifier_list: Identifier (Comma Identifier)* Comma?;
 
 declarator_list: declarator (Comma declarator)* Comma?;
-declarator: identifier (ColonEqual initializer)?;
+declarator: Identifier (AssignTo initializer)?;
 
-declarator_init_list: declarator (Comma declarator)* Comma?;
-declarator_init: identifier ColonEqual initializer;
+declarator_init_list: declarator_init (Comma declarator_init)* Comma?;
+declarator_init: Identifier AssignTo initializer;
 
-expr: expr_and (Ou expr_and)*;
-expr_and: expr_xor (Et expr_xor)*;
+expr: expr_and (Or expr_and)*;
+expr_and: expr_xor (And expr_xor)*;
 expr_xor: expr_equality (Xor expr_equality)*;
-expr_equality: expr_relational ((DoubleEquals | BangEquals) expr_relational)*;
+expr_equality: expr_relational ((EqualTo | NotEqualTo) expr_relational)*;
 expr_relational
     : expr_add (
         (
@@ -101,30 +143,43 @@ expr_relational
     )*
 ;
 expr_add: expr_mult ((Minus | Plus) expr_mult)*;
-expr_mult: expr_unary ((Asterisk | Solidus | Percent) expr_unary)*;
-expr_unary: (Plus | Minus | Non | LParen type RParen)* expr_primary;
+expr_mult: expr_unary ((Mul | Div | Mod) expr_unary)*;
+expr_unary: (Plus | Minus | Not | LParen type RParen)* expr_primary;
 expr_primary: lvalue | terminal_rvalue;
 lvalue: array_subscript | component_access | terminal_lvalue;
-terminal_rvalue: LParen expr RParen | terminal_lvalue | call | literal;
+terminal_rvalue: paren_expr | terminal_lvalue | call | literal;
 array_subscript: terminal_rvalue index+;
 component_access: terminal_rvalue component+;
-terminal_lvalue: LParen lvalue RParen | identifier;
+terminal_lvalue: LParen lvalue RParen | Out? Identifier;
 
-call
-    : identifier LParen (
-        effective_parameter Comma
-    )* effective_parameter? RParen
+call: Identifier LParen (effective_param Comma)* effective_param? RParen;
+
+effective_param: Out? expr;
+
+type
+    : Identifier                            # alias_ref
+    | Boolean                               # boolean
+    | Character                             # character
+    | Integer                               # integer
+    | Real                                  # real
+    | String (LParen length = expr RParen)? # string
+    | Array LParen type RParen index+       # array
+    | Structure Begin (
+        compiler_directive
+        | var_decl
+    )* End # structure
 ;
-effective_parameter: Sortie? expr;
+
+paren_expr: LParen expr RParen;
 literal
-    : Vrai
-    | Faux
+    : True
+    | False
     | LiteralString
     | LiteralReal
     | LiteralCharacter
     | LiteralInteger
 ;
-index: LSquareBracket expr RSquareBracket;
-component: Dot identifier;
+index: LBracket expr RBracket;
+component: Dot Identifier;
 
 designator: component | index;
