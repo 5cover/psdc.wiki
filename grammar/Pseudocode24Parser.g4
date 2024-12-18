@@ -30,13 +30,13 @@ compiler_directive
 constant_def: Constant type IsTheTypeOf declarator_init_list EndStmt;
 
 function_decl: function_sig EndStmt;
-function_def: function_sig stmt;
+function_def: function_sig block;
 function_sig
     : Function Identifier LParen formal_param_list RParen Returns type
 ;
 
 procedure_decl: procedure_sig EndStmt;
-procedure_def: procedure_sig stmt;
+procedure_def: procedure_sig block;
 procedure_sig: Procedure Identifier LParen formal_param_list RParen;
 
 formal_param_list: (formal_param Comma)* formal_param?;
@@ -44,11 +44,11 @@ formal_param: Out? type IsTheTypeOf Identifier;
 
 type_def: Type type IsTheTypeOf identifier_list EndStmt;
 
-main_program: Program Identifier Begin stmt End;
+main_program: Program Identifier block;
 
 stmt
     : compiler_directive
-    | compound_stmt
+    | block
     | expr_stmt
     | alternative
     | switch
@@ -66,7 +66,7 @@ stmt
     | trunc
 ;
 
-compound_stmt: Begin stmt* End;
+block: Begin stmt* End;
 
 expr_stmt: expr EndStmt;
 
@@ -74,10 +74,10 @@ alternative
     : If alternative_clause (
         ElseIf alternative_clause
     )* (
-        Else stmt
+        Else stmt*
     )? EndIf
 ;
-alternative_clause: paren_expr Then stmt;
+alternative_clause: paren_expr Then stmt*;
 
 switch: Switch paren_expr Do switch_case* switch_default? EndSwitch;
 switch_case: When expr (Or expr)* Implies stmt*;
@@ -85,12 +85,12 @@ switch_default: When Other Implies stmt*;
 
 assignment: lvalue AssignTo expr EndStmt;
 
-while_loop: While paren_expr Do stmt EndWhile;
+while_loop: While paren_expr Do stmt* EndWhile;
 
-do_while_loop: Do stmt While paren_expr EndStmt;
+do_while_loop: Do stmt* While paren_expr EndStmt;
 
 for_loop
-    : For LParen initialization = assignment? EndStmt condition = expr? EndStmt increment = assignment? RParen Do stmt
+    : For LParen initialization = assignment? EndStmt condition = expr? EndStmt increment = assignment? RParen Do stmt*
         EndFor
 ;
 
