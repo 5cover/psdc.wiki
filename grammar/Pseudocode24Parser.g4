@@ -4,59 +4,63 @@ options {
     tokenVocab = Pseudocode24Lexer;
 }
 
-algorithm: decl* EOF;
+algorithm: Decls = decl* EOF;
 
 decl
-    : compiler_directive
-    | constant_def
-    | function_decl
-    | function_def
-    | main_program
+    : compilerDirective
+    | constantDef
+    | functionDecl
+    | functionDef
+    | mainProgram
     | nop
-    | procedure_decl
-    | procedure_def
-    | type_def
+    | procedureDecl
+    | procedureDef
+    | typeDef
 ;
 
 nop: EndStmt;
 
-compiler_directive
+compilerDirective
     : BeginDirective (
         Assert expr expr?
         | Eval ( Expr expr | Type type)
     )
 ;
 
-constant_def: Constant type IsTheTypeOf declarator_init_list EndStmt;
-
-function_decl: function_sig EndStmt;
-function_def: function_sig block;
-function_sig
-    : Function Identifier LParen formal_param_list RParen Returns type
+constantDef
+    : Constant DeclType = type IsTheTypeOf Declarators = declaratorInitList EndStmt
 ;
 
-procedure_decl: procedure_sig EndStmt;
-procedure_def: procedure_sig block;
-procedure_sig: Procedure Identifier LParen formal_param_list RParen;
+functionDecl: Sig = functionSig EndStmt;
+functionDef: Sig = functionSig Body = block;
+functionSig
+    : Function Name = Identifier LParen FormalParams = formalParamList RParen Returns ReturnType = type
+;
 
-formal_param_list: (formal_param Comma)* formal_param?;
-formal_param: Out? type IsTheTypeOf Identifier;
+procedureDecl: Sig = procedureSig EndStmt;
+procedureDef: Sig = procedureSig Body = block;
+procedureSig
+    : Procedure Name = Identifier LParen FormalParams = formalParamList RParen
+;
 
-type_def: Type type IsTheTypeOf identifier_list EndStmt;
+formalParamList: (formalParam Comma)* formalParam?;
+formalParam: IsOut = Out? DeclType = type IsTheTypeOf Name = Identifier;
 
-main_program: Program Identifier block;
+typeDef: Type DeclType = type IsTheTypeOf Names = identifierList EndStmt;
+
+mainProgram: Program Title = Identifier Body = block;
 
 stmt
-    : compiler_directive
+    : compilerDirective
     | block
-    | expr_stmt
+    | exprStmt
     | alternative
     | switch
     | assignment
-    | while_loop
-    | do_while_loop
-    | for_loop
-    | local_var_decl
+    | whileLoop
+    | doWhileLoop
+    | forLoop
+    | localVarDecl
     | nop
     | return
     | read
@@ -66,112 +70,116 @@ stmt
     | trunc
 ;
 
-block: Begin stmt* End;
+block: Begin Stmts = stmt* End;
 
-expr_stmt: expr EndStmt;
+exprStmt: Inner = expr EndStmt;
 
 alternative
-    : If alternative_clause (
-        ElseIf alternative_clause
+    : If Ifs = alternativeClause (
+        ElseIf ElseIfs = alternativeClause
     )* (
-        Else stmt*
+        Else ElseStmts = stmt*
     )? EndIf
 ;
-alternative_clause: paren_expr Then stmt*;
+alternativeClause: parenExpr Then ThenStmts = stmt*;
 
-switch: Switch paren_expr Do switch_case* switch_default? EndSwitch;
-switch_case: When expr (Or expr)* Implies stmt*;
-switch_default: When Other Implies stmt*;
+switch
+    : Switch Value = parenExpr Do Cases = switchCase* Default = switchDefault? EndSwitch
+;
+switchCase: When Values = expr (Or Values = expr)* Implies Stmts = stmt*;
+switchDefault: When Other Implies Stmts = stmt*;
 
-assignment: lvalue AssignTo expr EndStmt;
+assignment: Target = lvalue AssignTo Value = expr EndStmt;
 
-while_loop: While paren_expr Do stmt* EndWhile;
+whileLoop: While Condition = parenExpr Do Stmts = stmt* EndWhile;
 
-do_while_loop: Do stmt* While paren_expr EndStmt;
+doWhileLoop: Do Stmts = stmt* While Condition = parenExpr EndStmt;
 
-for_loop
-    : For LParen initialization = assignment? EndStmt condition = expr? EndStmt increment = assignment? RParen Do stmt*
-        EndFor
+forLoop
+    : For LParen Init = assignment? EndStmt Condition = expr? EndStmt Increment = assignment? RParen Do Stmts
+        = stmt* EndFor
 ;
 
-local_var_decl: type IsTheTypeOf declarator_list EndStmt;
+localVarDecl
+    : DeclType = type IsTheTypeOf Declarators = declaratorList EndStmt
+;
 
-return: Return expr;
+return: Return Value = expr EndStmt;
 
-initializer: expr | braced_initializer;
+init: expr | bracedInit;
 
-braced_initializer
+bracedInit
     : LBrace (
-        braced_initializer_item Comma
-    )* braced_initializer_item? RBrace
+        Items = bracedInitItem Comma
+    )* Items = bracedInitItem? RBrace
 ;
 
-braced_initializer_item
-    : compiler_directive
-    | (designator+ AssignTo)? initializer
+bracedInitItem
+    : compilerDirective
+    | (Designators = designator+ AssignTo)? Value = init
 ;
 designator: component | indice;
 
-write: Write LParen (expr Comma)* expr? RParen EndStmt;
+write: Write LParen (Arguments = expr Comma)* Argument = expr? RParen EndStmt;
 
-read: lvalue (Equal | AssignTo) Read LParen RParen EndStmt;
+read: Target = lvalue (Equal | AssignTo) Read LParen RParen EndStmt;
 
-trunc: Trunc paren_expr EndStmt;
+trunc: Trunc Argument = parenExpr EndStmt;
 
-var_decl: type IsTheTypeOf identifier_list EndStmt;
+varDecl: DeclType = type IsTheTypeOf Names = identifierList EndStmt;
 
-identifier_list: Identifier (Comma Identifier)* Comma?;
+identifierList: Identifier (Comma Identifier)* Comma?;
 
-declarator_list: declarator (Comma declarator)* Comma?;
-declarator: Identifier (AssignTo initializer)?;
+declaratorList: declarator (Comma declarator)* Comma?;
+declarator: Name = Identifier (AssignTo Init = init)?;
 
-declarator_init_list: declarator_init (Comma declarator_init)* Comma?;
-declarator_init: Identifier AssignTo initializer;
+declaratorInitList: declaratorInit (Comma declaratorInit)* Comma?;
+declaratorInit: Identifier AssignTo init;
 
-expr: expr_and (Or expr_and)*;
-expr_and: expr_xor (And expr_xor)*;
-expr_xor: expr_equality (Xor expr_equality)*;
-expr_equality: expr_relational ((EqualTo | NotEqualTo) expr_relational)*;
-expr_relational
-    : expr_add (
+expr: exprAnd (Or exprAnd)*;
+exprAnd: exprXor (And exprXor)*;
+exprXor: exprEquality (Xor exprEquality)*;
+exprEquality: exprRelational ((EqualTo | NotEqualTo) exprRelational)*;
+exprRelational
+    : exprAdd (
         (
             GreaterThan
             | GreaterThanOrEqual
             | LessThan
             | LessThanOrEqual
-        ) expr_add
+        ) exprAdd
     )*
 ;
-expr_add: expr_mult ((Minus | Plus) expr_mult)*;
-expr_mult: expr_unary ((Mul | Div | Mod) expr_unary)*;
-expr_unary: (Plus | Minus | Not | LParen type RParen)* expr_primary;
-expr_primary: lvalue | terminal_rvalue;
+exprAdd: exprMult ((Minus | Plus) exprMult)*;
+exprMult: exprUnary ((Mul | Div | Mod) exprUnary)*;
+exprUnary: (Plus | Minus | Not | LParen type RParen)* exprPrimary;
+exprPrimary: lvalue | terminalRValue;
 
-lvalue: array_subscript | component_access | terminal_lvalue;
-terminal_rvalue: paren_expr | terminal_lvalue | call | literal;
-array_subscript: terminal_rvalue indice+;
-component_access: terminal_rvalue component+;
-terminal_lvalue: LParen lvalue RParen | Out? Identifier;
+lvalue: arraySub | componentAccess | terminalLValue;
+terminalRValue: parenExpr | terminalLValue | call | literal;
+arraySub: terminalRValue indice+;
+componentAccess: terminalRValue component+;
+terminalLValue: LParen lvalue RParen | Out? Identifier;
 
-call: Identifier LParen (effective_param Comma)* effective_param? RParen;
+call: Identifier LParen (effectiveParam Comma)* effectiveParam? RParen;
 
-effective_param: Out? expr;
+effectiveParam: Out? expr;
 
 type
-    : Identifier                            # alias_ref
-    | Boolean                               # boolean
-    | Character                             # character
-    | Integer                               # integer
-    | Real                                  # real
-    | String (LParen length = expr RParen)? # string
-    | Array LParen type RParen indice+      # array
+    : Identifier                            # aliasedType
+    | Boolean                               # booleanType
+    | Character                             # characterType
+    | Integer                               # integerType
+    | Real                                  # realType
+    | String (LParen length = expr RParen)? # stringType
+    | Array LParen type RParen indice+      # arrayType
     | Structure Begin (
-        compiler_directive
-        | var_decl
+        compilerDirective
+        | varDecl
     )* End # structure
 ;
 
-paren_expr: LParen expr RParen;
+parenExpr: LParen expr RParen;
 literal
     : True
     | False
