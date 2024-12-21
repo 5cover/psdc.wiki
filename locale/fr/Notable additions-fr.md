@@ -31,3 +31,20 @@ Un bloc anonyme définit une nouvelle portée.
 ## Single-statment blocks
 
 Toute paire `début` &hellip; `fin` peut être replacée par une seule instruction.
+
+## Continuations de ligne
+
+Toute nouvelle ligne précédée par un antislash est supprimée par le préprocesseur. Cela peut être utile pour les litéraux de chaîne en plusieurs lignes&nbsp;:
+
+```psc
+écrireÉcran("this is a long\
+string literal")
+```
+
+Sortie:
+
+```text
+this is a longstring literal
+```
+
+Cette syntaxe peut être utilisée n'importe où, comme dans des mot-clés ou d'autres littéraux.

@@ -27,3 +27,20 @@ Just a semi-colon `;`. Does nothing.
 ## Anonymous block
 
 An anonymous block défines a new scope.
+
+## Line continuations
+
+Any newline preceded by a backslash is preprocessed away. This can be used for multiline string literals:
+
+```psc
+écrireÉcran("this is a long\
+string literal")
+```
+
+Output:
+
+```text
+this is a longstring literal
+```
+
+But this syntax can be used anywhere, including in keywords and other literals.
