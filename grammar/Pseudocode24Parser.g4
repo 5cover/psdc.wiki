@@ -21,28 +21,27 @@ decl
 ;
 
 compiler_directive
-    : BeginDirective (
-        Assert expr expr?
-        | Eval ( Expr expr | Type type)
-    )
+    : HashEvalExpr expr
+    | HashEvalType type
+    | HashAssert expr expr?
 ;
 
-constant_def: Constant type IsTheTypeOf init_declarator_list EndStmt;
+constant_def: Constant type Colon init_declarators Semi;
 
-type_def: Type type IsTheTypeOf identifier_list EndStmt;
+type_def: Type type Colon idents Semi;
 
-main_program: Program Identifier block;
+main_program: Program Ident block;
 
-func_decl: func_sig EndStmt;
+func_decl: func_sig Semi;
 func_def: func_sig block;
-func_sig: Function Identifier LParen formal_param_list RParen Returns type;
+func_sig: Function Ident LParen formal_params RParen Returns type;
 
-proc_decl: proc_sig EndStmt;
+proc_decl: proc_sig Semi;
 proc_def: proc_sig block;
-proc_sig: Procedure Identifier LParen formal_param_list RParen;
+proc_sig: Procedure Ident LParen formal_params RParen;
 
-formal_param_list: (formal_param Comma)* formal_param?;
-formal_param: Out? type IsTheTypeOf Identifier;
+formal_params: (formal_param Comma)* formal_param?;
+formal_param: Out? type Colon Ident;
 
 // Statements
 
@@ -65,18 +64,18 @@ stmt
 ;
 
 block: Begin stmt* End;
-expr_stmt: expr EndStmt;
-assignment: lvalue AssignTo expr EndStmt;
+expr_stmt: expr Semi;
+assignment: lvalue ColonEqual expr Semi;
 while_loop: While paren_expr Do stmt* EndWhile;
-do_while_loop: Do stmt* While paren_expr EndStmt;
+do_while_loop: Do stmt* While paren_expr Semi;
 for_loop
-    : For LParen assignment? EndStmt expr? EndStmt assignment? RParen Do stmt* EndFor
+    : For LParen assignment? Semi expr? Semi assignment? RParen Do stmt* EndFor
 ;
-return: Return expr EndStmt;
-write: Write LParen (expr Comma)* expr? RParen EndStmt;
-read: lvalue (Equal | AssignTo) Read LParen RParen EndStmt;
-trunc: Trunc paren_expr EndStmt;
-local_var_decl: type IsTheTypeOf declarator_list EndStmt;
+return: Return expr Semi;
+write: Write LParen (expr Comma)* expr? RParen Semi;
+read: lvalue (Equal | ColonEqual) Read LParen RParen Semi;
+trunc: Trunc paren_expr Semi;
+local_var_decl: type Colon declarators Semi;
 
 alternative
     : If alternative_clause (
@@ -88,22 +87,22 @@ alternative
 alternative_clause: paren_expr Then stmt*;
 
 switch: Switch paren_expr Do switch_case* switch_default? EndSwitch;
-switch_case: When expr (Or expr)* Implies stmt*;
-switch_default: When Other Implies stmt*;
+switch_case: When expr (Or expr)* Arrow stmt*;
+switch_default: WhenOther Arrow stmt*;
 
 // Identifiers and declarators
 
-identifier_list: Identifier (Comma Identifier)* Comma?;
+idents: Ident (Comma Ident)* Comma?;
 
-declarator_list: declarator (Comma declarator)* Comma?;
-declarator: Identifier (AssignTo init)?;
+declarators: declarator (Comma declarator)* Comma?;
+declarator: Ident (ColonEqual init)?;
 
-init_declarator_list: init_declarator (Comma init_declarator)* Comma?;
-init_declarator: Identifier AssignTo init;
+init_declarators: init_declarator (Comma init_declarator)* Comma?;
+init_declarator: Ident ColonEqual init;
 
 init: expr | braced_init;
 braced_init: LBrace ( braced_init_item Comma)* braced_init_item? RBrace;
-braced_init_item: compiler_directive | (designator+ AssignTo)? init;
+braced_init_item: compiler_directive | (designator+ ColonEqual)? init;
 designator: component | indice;
 
 // Expressions
@@ -111,12 +110,14 @@ designator: component | indice;
 expr: expr_and (Or expr_and)*;
 expr_and: expr_xor (And expr_xor)*;
 expr_xor: expr_equality (Xor expr_equality)*;
-expr_equality: expr_relational (op_equality expr_relational)*;
-expr_relational: expr_add (op_relational expr_add)*;
-expr_add: expr_mult (op_add expr_mult)*;
-expr_mult: expr_unary (op_mult expr_unary)*;
+expr_equality: expr_relational ((Eq | Neq) expr_relational)*;
+expr_relational: expr_add ((Gt | Ge | Lt | Le) expr_add)*;
+expr_add: expr_mult ((Minus | Plus) expr_mult)*;
+expr_mult: expr_unary ((Mul | Div | Mod) expr_unary)*;
 expr_unary: op_unary* expr_primary;
 expr_primary: lvalue | terminal_rvalue;
+
+op_unary: Plus | Minus | Not | LParen type RParen;
 
 lvalue: array_sub | component_access | terminal_lvalue;
 array_sub: terminal_rvalue indice+;
@@ -124,11 +125,11 @@ component_access: terminal_rvalue component+;
 
 terminal_lvalue
     : LParen lvalue RParen # paren_lvalue
-    | Out? Identifier      # var_ref
+    | Out? Ident      # var_ref
 ;
 
 terminal_rvalue: paren_expr | terminal_lvalue | call | literal;
-call: Identifier LParen (effective_param Comma)* effective_param? RParen;
+call: Ident LParen (effective_param Comma)* effective_param? RParen;
 effective_param: Out? expr;
 
 literal
@@ -143,7 +144,7 @@ literal
 // Types
 
 type
-    : Identifier                            # aliased
+    : Ident                            # aliased
     | Boolean                               # boolean
     | Character                             # character
     | Integer                               # integer
@@ -153,19 +154,11 @@ type
     | Structure Begin structure_member* End # structure
 ;
 structure_member: compiler_directive | member_decl;
-member_decl: type IsTheTypeOf identifier_list EndStmt;
-
-// Operators
-
-op_equality: EqualTo | NotEqualTo;
-op_relational: GreaterThan | GreaterThanOrEqual | LessThan | LessThanOrEqual;
-op_add: Minus | Plus;
-op_mult: Mul | Div | Mod;
-op_unary: Plus | Minus | Not | LParen type RParen;
+member_decl: type Colon idents Semi;
 
 // Utils
 
 indice: LBracket expr RBracket;
-component: Dot Identifier;
+component: Dot Ident;
 paren_expr: LParen expr RParen;
-nop: EndStmt;
+nop: Semi;
