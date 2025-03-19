@@ -144,7 +144,7 @@ literal
 // Types
 
 type
-    : Ident                            # aliased
+    : Ident                                 # aliased
     | Boolean                               # boolean
     | Character                             # character
     | Integer                               # integer
